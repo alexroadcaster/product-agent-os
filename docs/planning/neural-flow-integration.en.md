@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Research](../ai/neural-flow.en.md) · [Community cases](../insights/neural-flow.en.md) · [Tasks and dependencies](neural-flow-integration.en.json) · [Catalog](index.en.md)
 
-Stage 0 is implemented locally with synthetic inputs. 03–24 are in progress with local checks. Planned tasks remaining — 1. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
+Stage 0 is implemented locally with synthetic inputs. 03–25 are in progress with local checks. Model effects remain unmeasured. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
 
 **Cheapest test.** After 01–02, use one synthetic startup-speed versus map-availability decision with a person and an agent. Compare current framing with explicit intent (03). On a fresh copy change the decision and test resumption (09–10). Separately assess the open question (04–05). If all variants recover state and support explanation equally well, defer complexity until a reproducible failure. This pilot checks the setup and direction only.
 
@@ -23,6 +23,10 @@ Before prompting, collect the participant’s own choice and rationale. After di
 ## Compatibility and rollback
 
 Use project and model-version switches. A snapshot carries projectId, taskId, taskSpecRevision, sourceRevision, authorityEpoch, decision and receipt references, pending work, superseded options, coverage, byte cap and schema version. Build in the local service and recheck revisions before delivery. On incompatibility disable enrichment and report partial coverage. Unknown authority or intent blocks consequential action. Saved decisions cannot grant permissions. Store derived records separately with scope, expiry, revocation and migration on a copy. Roll back the flag, exclude derived records from retrieval and preserve decisions, receipts and original route. Verify A/B/A. Service paths are relative to `apps/local-service/src/` and Python modules to `plugins/product-agent-os/scripts/product_agent_os/`.
+
+**NF-25 decision on 2026-12-30.** Keep defaults. Run `node tests/web/neural-flow-composition.mts` from the repository root to emit JSON across two protocol M candidates, six classes and 22 mechanisms NF-03–24. All 264 rows have `insufficient_evidence`. Cost, human time and acceptance are unknown. Before paired trials, record the available route, budgets, thresholds and owner authorization. Start with NF-03 on a simple edit and NF-09–10 on resumption after a changed decision. Assess independent human reasoning separately under H.
+
+**Verified rollback.** In calendar and reader the sequence was baseline → goal → goal with memory → memory only → goal only → baseline. Goal was the minimal technical example. Remove the `taskGoalTrial` and `memory` selections, read the snapshot again with the same `decisionIds`, then compare original context, App route, checks, decision and revision. Preserve the decision and journal. On drift stop comparison and retain the reason. This exercise covers local functions and SQLite. Other combinations, delivery to a real model and human acceptance remain open.
 
 ## Delivery stages
 
@@ -1043,7 +1047,7 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 ### Task `PAOS-NF-25`
 
 - Task: Evaluate the combination and decide
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P2 · Combined evaluation
@@ -1070,12 +1074,12 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Built the gap matrix and ran six NF-03 and NF-11 arms in two isolated projects.
+- files touched / work locations: tests/web/neural-flow-composition.mts, tests/web/neural-flow-composition.test.mts
+- technical value delivered: Rollback compares context, route, revision, checks and decision. Drift stops the trial.
+- product value delivered: Default behavior remains in place with no automatic activation. The owner can inspect limits.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Overgeneralized success
-- follow-up: Owner decision per task class
+- verification evidence: NF25, 264 rows without model evidence, two projects and four failure modes · 30-12-2026 05:15
+- residual risks: No winner, live comparison, human acceptance or release approval.
+- follow-up: Obtain authorized matched trials under protocol M.

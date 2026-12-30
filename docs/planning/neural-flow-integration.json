@@ -858,7 +858,7 @@
       "stage": 6,
       "priority": "P2",
       "title": "Сравнить состав и принять решение",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-03",
         "PAOS-NF-08",
@@ -888,7 +888,11 @@
         "Техническая проверка и решение человека разделены.",
         "Никакого автоматического выпуска."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:15",
+      "evidence": "tests/web/neural-flow-composition.test.mts",
+      "model_effect": "insufficient_evidence"
     }
   ]
 }

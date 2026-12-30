@@ -1,5 +1,9 @@
 # TEST.md
 
+## PAOS-NF-25 — совместимость и откат
+
+`node --test --test-concurrency=1 tests/web/neural-flow-*.test.mts` — 39/39. Отдельная строгая проверка TypeScript новых тестов NF-14–25 прошла. `node tests/web/neural-flow-composition.mts` выводит матрицу. Команды Python и границы измерений указаны в NF-21–24.
+
 ## PAOS-NF-21–24 — затраты и перенос
 
 `node --test --test-concurrency=1 tests/web/neural-flow-cost.test.mts` — 3/3. До добавления p95 вместе с `tests/web/neural-flow-quality.test.mts` и `tests/web/runtime-route-selector.test.mts` — 11/11. `python -B -m unittest tests.product_agent_os.test_neural_flow_transfer tests.product_agent_os.test_neural_flow_learning tests.product_agent_os.test_neural_flow_eval -q` — 26/26. `npm.cmd run check:web-m1` — 0.
