@@ -712,7 +712,7 @@
       "stage": 5,
       "priority": "P2",
       "title": "Управлять глубиной и бюджетом",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-06",
         "PAOS-NF-09",
@@ -739,14 +739,18 @@
         "Отмена и лимит пресекают новые вызовы.",
         "Самооценка модели недостаточна."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:11",
+      "evidence": "tests/web/neural-flow-cost.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-22",
       "stage": 5,
       "priority": "P2",
       "title": "Измерить эффект делегирования",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-10",
         "PAOS-NF-16",
@@ -771,14 +775,18 @@
         "Отменённая задача не возобновляется.",
         "Время передачи и все дочерние затраты включены."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:11",
+      "evidence": "tests/web/neural-flow-cost.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-23",
       "stage": 5,
       "priority": "P2",
       "title": "Проверить выбор модели",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-15",
         "PAOS-NF-21"
@@ -802,14 +810,18 @@
         "Экономия включает ошибки, кэш и повторные попытки.",
         "Офлайн-оценка отдельно."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:11",
+      "evidence": "tests/web/neural-flow-cost.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-24",
       "stage": 5,
       "priority": "P2",
       "title": "Проверить накопление опыта на новых задачах",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-12",
         "PAOS-NF-13",
@@ -835,7 +847,11 @@
         "Никакое наблюдение не меняет постоянные правила без решения владельца.",
         "Удаление из выдачи проверено в свежей сессии."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:11",
+      "evidence": "tests/product_agent_os/test_neural_flow_transfer.py",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-25",

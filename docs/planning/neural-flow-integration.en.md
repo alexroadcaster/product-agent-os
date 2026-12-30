@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Research](../ai/neural-flow.en.md) · [Community cases](../insights/neural-flow.en.md) · [Tasks and dependencies](neural-flow-integration.en.json) · [Catalog](index.en.md)
 
-Stage 0 is implemented locally with synthetic inputs. 03–20 are in progress with local checks. Planned tasks remaining — 5. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
+Stage 0 is implemented locally with synthetic inputs. 03–24 are in progress with local checks. Planned tasks remaining — 1. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
 
 **Cheapest test.** After 01–02, use one synthetic startup-speed versus map-availability decision with a person and an agent. Compare current framing with explicit intent (03). On a fresh copy change the decision and test resumption (09–10). Separately assess the open question (04–05). If all variants recover state and support explanation equally well, defer complexity until a reproducible failure. This pilot checks the setup and direction only.
 
@@ -881,7 +881,7 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 ### Task `PAOS-NF-21`
 
 - Task: Control depth and budget
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P2 · Cost and scale
@@ -908,20 +908,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Compared direct, fixed and adaptive policies.
+- files touched / work locations: apps/local-service/src/execution-recipes/cost-trial.mts, tests/product_agent_os/neural_flow_transfer.py, tests/product_agent_os/test_neural_flow_transfer.py, tests/web/neural-flow-cost.test.mts
+- technical value delivered: Budget and cancellation precede every step. Count overhead and p95.
+- product value delivered: A passing check stops work. External failure can trigger repair.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Overhead exceeds value
-- follow-up: Hand off findings to PAOS-NF-23, PAOS-NF-25
+- verification evidence: NF21, limits 1 and 3, self-report, cancellation and incomplete sample · 30-12-2026 05:11
+- residual risks: Synthetic durations do not identify the best policy.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-22`
 
 - Task: Measure delegation
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P2 · Cost and scale
@@ -948,20 +948,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Replayed single, serial and parallel work.
+- files touched / work locations: apps/local-service/src/execution-recipes/cost-trial.mts, tests/product_agent_os/neural_flow_transfer.py, tests/product_agent_os/test_neural_flow_transfer.py, tests/web/neural-flow-cost.test.mts
+- technical value delivered: Overlap serializes work. Only one successor can inherit a subset of scope.
+- product value delivered: Duplicate writes are suppressed. Both attempts and review count.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Duplicate execution
-- follow-up: Hand off findings to PAOS-NF-25
+- verification evidence: NF22, conflict, interruption, cancellation and double handoff · 30-12-2026 05:11
+- residual risks: Logical replay only, no real workers or concurrency measurements.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-23`
 
 - Task: Evaluate model routing
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P2 · Cost and scale
@@ -988,20 +988,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Compared a static model with a class policy.
+- files touched / work locations: apps/local-service/src/execution-recipes/cost-trial.mts, tests/product_agent_os/neural_flow_transfer.py, tests/product_agent_os/test_neural_flow_transfer.py, tests/web/neural-flow-cost.test.mts
+- technical value delivered: Model, route, retries and cache charges are checked. Missing traces invalidate unit cost.
+- product value delivered: An App failure does not call BYOK.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Silent provider change
-- follow-up: Hand off findings to PAOS-NF-25
+- verification evidence: NF23, held-out record and actual selector with two fake ports · 30-12-2026 05:11
+- residual risks: Synthetic charges cannot establish savings.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-24`
 
 - Task: Test learning on future tasks
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P2 · Cost and scale
@@ -1028,15 +1028,15 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Pinned a lesson version and replayed an NF-02 holdout.
+- files touched / work locations: apps/local-service/src/execution-recipes/cost-trial.mts, tests/product_agent_os/neural_flow_transfer.py, tests/product_agent_os/test_neural_flow_transfer.py, tests/web/neural-flow-cost.test.mts
+- technical value delivered: A new process excludes revoked, replaced or expired lessons.
+- product value delivered: Synthetic benefit with unrelated harm recommends narrowing scope.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Entrenched mistake
-- follow-up: Hand off findings to PAOS-NF-25
+- verification evidence: NF24, isolated oracle, harm, replacement, withdrawal and expiry · 30-12-2026 05:11
+- residual risks: Solver sees only the intervention ID. Semantic transfer is unproven.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ## Stage 6 · Combined evaluation
 

@@ -1,5 +1,9 @@
 # TEST.md
 
+## PAOS-NF-21–24 — затраты и перенос
+
+`node --test --test-concurrency=1 tests/web/neural-flow-cost.test.mts` — 3/3. До добавления p95 вместе с `tests/web/neural-flow-quality.test.mts` и `tests/web/runtime-route-selector.test.mts` — 11/11. `python -B -m unittest tests.product_agent_os.test_neural_flow_transfer tests.product_agent_os.test_neural_flow_learning tests.product_agent_os.test_neural_flow_eval -q` — 26/26. `npm.cmd run check:web-m1` — 0.
+
 ## PAOS-NF-17–20 — независимые проверки
 
 `node --test --test-concurrency=1 tests/web/neural-flow-quality.test.mts` — 4/4 после исправления потери истории при исключении. До этого вместе с `tests/web/neural-flow-review.test.mts` и `tests/web/neural-flow-context.test.mts` — 15/15. `npm.cmd run check:web-m1` — 0. Снимки меню синтетические.
