@@ -71,6 +71,7 @@ export async function startLocalService(options:Readonly<{profileDirectory:strin
  sandboxBrokerFactory?:false|((binding:AppAgentBinding)=>Promise<SandboxBroker>);
  assetRoots?:AssetRoot[];
  createRecipes?:typeof createRecipeService;
+ taskGoalTrial?:import('../../../packages/contracts/tasks/task-goal.ts').TaskGoalTrial;
  desktop?:ReturnType<typeof createNativeDesktop>;
 }>={}) {
  if(!isAbsolute(options.profileDirectory)||options.profileDirectory.startsWith('\\\\')||!options.instanceId)throw failure('PROFILE_INVALID');
@@ -87,7 +88,7 @@ export async function startLocalService(options:Readonly<{profileDirectory:strin
  const tools=createDomainTools({store,onPendingLink:async input=>{
   if(!stopPendingAgentLink)throw failure('RUNTIME_UNAVAILABLE');return stopPendingAgentLink(input);
  }});
- const gateway=(deps.createGateway??createLiveGateway)({store,profileId:profile.profileId,actorId:'local-runtime',
+ const gateway=(deps.createGateway??createLiveGateway)({store,profileId:profile.profileId,actorId:'local-runtime',taskGoalTrial:deps.taskGoalTrial,
   isEnabled:()=>qualified,providerAuthority:()=>providerAuthority,credentialStore:createProfileScopedStore(profile,createWindowsCredentialStore()),
   dynamicTools:tools.specifications,domainTool:tools.dispatch,
   rpcFactory:async()=>{
@@ -102,7 +103,7 @@ export async function startLocalService(options:Readonly<{profileDirectory:strin
  stopPendingAgentLink=({projectId,linkId})=>requestPendingLinkStop(store,gateway.runtime,projectId,linkId);
  // App agents and the legacy API runtime are explicit choices; neither is a fallback for the other.
  let agentChannel:Awaited<ReturnType<typeof createAppAgentChannel>>|undefined;
- const appGateway=createAppAgentGateway({store,profileId:profile.profileId,actorId:'codex-app-agent',assetRoots,redact:(text)=>agentChannel?.redact(text)??text,
+ const appGateway=createAppAgentGateway({store,profileId:profile.profileId,actorId:'codex-app-agent',taskGoalTrial:deps.taskGoalTrial,assetRoots,redact:(text)=>agentChannel?.redact(text)??text,
   queryProject:async(projectId,input)=>{if(!application)throw failure('RUNTIME_UNAVAILABLE');return application.queryCodeDatabase(projectId,input);},
   executorFactory:deps.sandboxBrokerFactory===false?undefined:deps.sandboxBrokerFactory??(async(binding)=>{
    await assertProfileIdentity(profile);

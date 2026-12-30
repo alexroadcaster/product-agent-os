@@ -1,5 +1,17 @@
 # TEST.md
 
+## PAOS-NF-09–10 — снимок и продолжение
+
+`node --test --test-concurrency=1 tests/web/neural-flow-session.test.mts tests/web/app-agent-gateway.test.mts tests/web/sessions-team.test.mts tests/web/methodology-decisions.test.mts tests/web/neural-flow-review.test.mts tests/web/neural-flow-goal.test.mts` — 60 пройдено, 1 пропущен в песочнице и пройден отдельно. После EPERM на жёсткой ссылке вне песочницы выполнен `node --test --test-name-pattern="source preview rejects hardlinks" tests/web/sessions-team.test.mts` — 1/1. `npm.cmd run check:web-m1` — код 0. [Сценарии и ограничения](docs/planning/neural-flow-integration.md#task-paos-nf-09). Прогон пересекается с проверками 03–08.
+
+## PAOS-NF-03–08 — локальная проверка
+
+Из корня `node --test --test-concurrency=1 tests/web/neural-flow-goal.test.mts tests/web/app-agent-gateway.test.mts tests/web/runtime-adapter-gateway.test.mts tests/web/runtime-adapter-stream.test.mts tests/web/recipe-runtime.test.mts tests/web/recipe-recovery.test.mts tests/web/recipe-pins.test.mts tests/web/execution-recipes.test.mts tests/web/neural-flow-review.test.mts tests/web/decision-service.test.mts tests/web/decisions.test.mts tests/web/methodology-decisions.test.mts tests/web/launcher-service.test.mts tests/web/skill-generation-artifacts.test.mts` — 129/129, включая 14 новых сценариев. `npm.cmd run check:web-m1` — код 0. После EPERM при создании жёсткой ссылки в песочнице отдельный `node --test --test-concurrency=1 tests/web/file-preflight.test.mts` прошёл 10/10 вне неё. `node tests/web/neural-flow-study.mts` — семь вариантов с одним SHA-256 входа. [Объём и ограничения](docs/planning/neural-flow-integration.md#task-paos-nf-03).
+
+## PAOS-NF-01–02 — автономный контроль
+
+Из корня `python -B -m unittest tests.product_agent_os.test_neural_flow_eval -q` — 12/12. Команда `python -B -m tests.product_agent_os.neural_flow_eval` выводит JSON. Для [этапа 0](docs/planning/neural-flow-integration.md#task-paos-nf-01) сверять две выдачи побайтно с LF, исходники и версию Python. Ожидаются 16 контрольных пар и три отдельные пробы. Квитанция на Python 3.13 в `artifacts/research/neural-flow-stage0-67055a66.json`, SHA-256 `19360fdfe0ef9c77e6a6e6550b41f06ea2fd48020337c5f6717a976c880fd721`.
+
 ## PAOS-PMETH-24 — парное измерение пользы
 
 Первый `python -B .tmp/pmeth24-paired/paired_eval.py run <digest>` завершил 8 сессий с нулём вызовов MCP. Локальный probe подтвердил пустой список инструментов в запросе модели. `python -B .tmp/pmeth24-paired/paired_inline.py prepare` подтвердил четыре эталона и негативные проверки целей. Повторный `python -B .tmp/pmeth24-paired/paired_inline.py run <amended-digest>` дал 8/8 зачётных прогонов, два RED и две сверки документации в каждой ветке. [Точные команды, квитанции и охват](docs/superpowers/specs/paos-pmeth-24-paired-evidence.md)

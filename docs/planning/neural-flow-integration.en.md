@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Research](../ai/neural-flow.en.md) · [Community cases](../insights/neural-flow.en.md) · [Tasks and dependencies](neural-flow-integration.en.json) · [Catalog](index.en.md)
 
-All 25 tasks are planned. This plan grants no implementation, paid calls, external tools, human participation, publication or PMETH-25 change. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
+Stage 0 is implemented locally with synthetic inputs. Eight tasks (03–10) are in progress and 15 are planned. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
 
 **Cheapest test.** After 01–02, use one synthetic startup-speed versus map-availability decision with a person and an agent. Compare current framing with explicit intent (03). On a fresh copy change the decision and test resumption (09–10). Separately assess the open question (04–05). If all variants recover state and support explanation equally well, defer complexity until a reproducible failure. This pilot checks the setup and direction only.
 
@@ -42,15 +42,17 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 ## Stage 0 · Control and references
 
+Run `python -B -m tests.product_agent_os.neural_flow_eval` from the repository root. Local receipt in `artifacts/research/neural-flow-stage0-67055a66.json` (ignored by Git). The control uses a scripted lookup of approved decisions. Each of eight snapshots has AB and BA trials with the same intervention-free solver. Three diagnostics are separate. These public, synthetic examples calibrate scoring. Use fresh private cases and isolate the evaluator before a blinded trial. Model effect remains `insufficient_evidence`.
+
 ### Task `PAOS-NF-01`
 
 - Task: Freeze control and decision rules
-- Status: planned
+- Status: implemented
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Control and references
 - Validator target: detailed task blocks
-- Date and time of task implementation: pending_execution_timestamp
+- Date and time of task implementation: 30-12-2026 03:42
 - Depends on: —
 - Blocks: PAOS-NF-02
 - Source: PMETH-24 · [Neural Flow](../ai/neural-flow.en.md)
@@ -72,25 +74,25 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
-- actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Irreproducible lift
+- status: implemented
+- what was done: Implemented offline control, paired scoring, stop checks and fault injection.
+- files touched / work locations: tests/product_agent_os/neural_flow_eval.py, EVALS.md, TEST.md, artifacts/research
+- technical value delivered: Distinguishes external setup errors, failed delivery and a restored control.
+- product value delivered: Prevents overstating success by dropping failures.
+- actual implementation date and time: 30-12-2026 03:42
+- verification evidence: 16/16 repeatable control pairs. Probes yielded excluded, only_A and both_pass. tests.product_agent_os.test_neural_flow_eval (12/12).
+- residual risks: Actual provider cost, delivery and model response remain unmeasured.
 - follow-up: Hand off findings to PAOS-NF-02
 
 ### Task `PAOS-NF-02`
 
 - Task: Build independent cases
-- Status: planned
+- Status: implemented
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Control and references
 - Validator target: detailed task blocks
-- Date and time of task implementation: pending_execution_timestamp
+- Date and time of task implementation: 30-12-2026 03:42
 - Depends on: PAOS-NF-01
 - Blocks: PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
 - Source: PMETH-24 · [Neural Flow](../ai/neural-flow.en.md)
@@ -112,22 +114,32 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
-- actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Answer leakage
+- status: implemented
+- what was done: Built four project families with paired snapshots, separate exports and grading.
+- files touched / work locations: tests/product_agent_os/neural_flow_cases.py, tests/product_agent_os/neural_flow_eval.py
+- technical value delivered: Two development and two holdout projects. The grader rejects stale or out-of-scope changes.
+- product value delivered: Detects lost map access and removal of export masking.
+- actual implementation date and time: 30-12-2026 03:42
+- verification evidence: Eight references passed. Eight faulty answers failed with the expected reason. tests.product_agent_os.test_neural_flow_eval (12/12).
+- residual risks: Synthetic cases are visible in source and cannot establish blind generalization.
 - follow-up: Hand off findings to PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
 
 ## Stage 1 · Joint decisions
 
+Local verification · 30 Dec 2026 · base 67055a66 plus working changes. Task status remains in_progress until the M and H gates. No provider, human trial, UI activation or release. The local service owns runtime selection. The synthetic checks use saved task profiles, a mock RPC endpoint and a local App worker fixture.
+
+03 · Select taskGoalTrial only in the trusted dependencies of startLocalService. Supply projectId, route (app or byok) and field (productValue or technicalValue). Leave the option out for control or rollback on a fresh run. An existing pinned job keeps its input. Blank, filtered, mismatched or oversized values keep the original context. If a nonempty goal was assigned but missing at delivery, log the failure in the assigned arm. The recipe input already includes both values. It is a compatibility check, not a single-field comparison.
+
+04–07 · reviewSavedTask reads current task criteria and broker observations for the selected profile. reviewTask produces an advisory draft. It consumes explicit ambiguity and alternatives. Existing Decisions supports returning a proposal or answering a clarification. The draft has no execution authority. For a settled check, list checks for the task and read the matching artifactId through Artifact Catalog. Check the source and environment before repeating the recorded command. Missing, stale and pending results remain open.
+
+08 · Run `node tests/web/neural-flow-study.mts` locally. The organizer sees the seven drafts. In the map example, the plain draft is 121 bytes. Full and adaptive are both 1082 bytes. Omitting logic, meaning, strategy or synthesis gives 726, 909, 771 or 961 bytes respectively. These are serialized drafts. They cannot estimate model tokens, quality or time. The original approach is represented by four structured phases, without an exact replay of the legacy prompt.
+
+For H, obtain separate consent. Show only one assigned variant per case, then close it. Record the unaided explanation and a fresh export decision without AI. Preserve separate, blinded ratings of goal, user, constraint, alternative, risk and revisit condition. Record disputed items before adjudication. Never show the organizer inventory or answer keys to a participant. The current checks use synthetic ratings only. Keep M and H results separate.
+
 ### Task `PAOS-NF-03`
 
 - Task: Supply intent on ordinary runs
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Joint decisions
@@ -154,20 +166,20 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Added a disabled-by-default selection of a single field for one project and route.
+- files touched / work locations: apps/local-service/src/runtime/task-goal.mts, packages/contracts/tasks/task-goal.ts, main.mts, app-agent-gateway.mts, live-gateway.mts, m1-recipe.mts, tests/web/recipe-fixture.mts
+- technical value delivered: Ordinary App and BYOK runs receive the selected saved value. Recipes retain the frozen profile.
+- product value delivered: The map-access constraint reaches the fixture consumer.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Lost intent
-- follow-up: Hand off findings to PAOS-NF-25
+- verification evidence: App claim and BYOK turn/start, replay, off, project and route isolation, byte cap and filtering. Sample deltas +63 / +62 bytes. tests/web/neural-flow-goal.test.mts · 30-12-2026 04:01
+- residual risks: Goal adherence in the actual solution remains untested.
+- follow-up: Run the separately approved M and H comparisons before concluding benefit.
 
 ### Task `PAOS-NF-04`
 
 - Task: Logic. Clarify scope
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Joint decisions
@@ -194,20 +206,20 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Separated request, saved criteria, interpretation, references and unresolved intent.
+- files touched / work locations: packages/contracts/issues/task-review.ts, project-analysis/methodology-evidence.mts
+- technical value delivered: Direct and structured drafts share the same input.
+- product value delivered: Pasted suggestions cannot become saved requirements. Simple edits skip interviews.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Invented requirement
-- follow-up: Hand off findings to PAOS-NF-05, PAOS-NF-06, PAOS-NF-07, PAOS-NF-08
+- verification evidence: NF04, NF08 and a saved criteria integration check. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Ambiguity is specified by the scenario author. Free-form detection is unverified.
+- follow-up: Run the separately approved M and H comparisons before concluding benefit.
 
 ### Task `PAOS-NF-05`
 
 - Task: Philosophy. Check the purpose of a choice
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Joint decisions
@@ -234,20 +246,20 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Isolated recommendation, assumption and question. Exercised return and free answer through Decisions.
+- files touched / work locations: packages/contracts/issues/task-review.ts, tests/web/neural-flow-review.test.mts
+- technical value delivered: Mismatched project, task, revision or decision ID is rejected.
+- product value delivered: Owner feedback withdraws the suggestion for revision without dispatch.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Anchoring
-- follow-up: Hand off findings to PAOS-NF-08
+- verification evidence: NF05, product/return and clarification/answer in synthetic storage, zero execution calls. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Comprehension, steering and human time are unmeasured.
+- follow-up: Run the separately approved M and H comparisons before concluding benefit.
 
 ### Task `PAOS-NF-06`
 
 - Task: Strategy. Compare execution choices
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Joint decisions
@@ -274,20 +286,20 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Added an alternative, revisit condition and a before/after record for a single step.
+- files touched / work locations: packages/contracts/workflows/plan-review.ts, packages/contracts/issues/task-review.ts
+- technical value delivered: Reject stale steps and duplicate IDs. Preserve unrelated work.
+- product value delivered: A simple task can proceed without a plan.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Excess planning
-- follow-up: Hand off findings to PAOS-NF-08, PAOS-NF-21
+- verification evidence: NF06, /v1/map to /v2/map while the layout step changes independently. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Draft only. No automatic changes to executable recipes.
+- follow-up: Run the separately approved M and H comparisons before concluding benefit.
 
 ### Task `PAOS-NF-07`
 
 - Task: Synthesis. Bind outcomes to facts
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Joint decisions
@@ -314,20 +326,20 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Linked criteria, revisions and results to check IDs in the artifact catalog.
+- files touched / work locations: packages/contracts/artifacts/claim-table.ts, project-analysis/methodology-evidence.mts, artifacts/references.mts, artifacts/service.mts, tests/web/app-agent-gateway.test.mts
+- technical value delivered: Scope drift, missing receipts, recovery and stale observations cannot yield a pass.
+- product value delivered: A unit check leaves menu visibility open. Check details can be located by ID.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: False completion
-- follow-up: Hand off findings to PAOS-NF-08, PAOS-NF-17
+- verification evidence: NF07 and a command read through the catalog after a synthetic broker execution. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: A reviewer must assess command relevance. UI acceptance remains separate.
+- follow-up: Run the separately approved M and H comparisons before concluding benefit.
 
 ### Task `PAOS-NF-08`
 
 - Task: Test the four phases and human transfer
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Joint decisions
@@ -354,22 +366,26 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Prepared seven variants, a separate transfer case and a six-item two-rater comparison.
+- files touched / work locations: tests/web/neural-flow-study.mts, tests/web/neural-flow-review.test.mts
+- technical value delivered: Same input with single-phase omissions. Missing consent, duplicate rater and incomplete rubric are rejected.
+- product value delivered: Disagreement is visible independently of consensus.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Polish conceals misunderstanding
-- follow-up: Hand off findings to PAOS-NF-25
+- verification evidence: NF08, synthetic marks and variant composition only. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: No participants or M/H results. Identity labels cannot establish independent assessment or actual consent.
+- follow-up: Run the separately approved M and H comparisons before concluding benefit.
 
 ## Stage 2 · State and memory
+
+Local interface only · createSessionHistory(store).taskSnapshot(projectId, {taskId, profileId, decisionIds, byteLimit}) returns paos_task_snapshot_v1. The selected owner references are optional. Coverage describes the requested scope only. A missing or excluded source, unresolved link, incomplete history or absent product goal leaves a gap. A changed project, task, source or authority fence discards mixed evidence. The default limit is 65,536 serialized UTF-8 bytes. When the payload exceeds the limit, return an empty partial snapshot. No transcript, file body or credential material is required by the contract. This optimistic read does not replace execution preflight.
+
+Synthetic resume log · resumeTask uses the same selection plus a cause. Compaction, new session, model change and interruption all preserved the map goal, offline exception and pending AC-1. With AC-1 confirmed only AC-2 remained pending. A changed file made the earlier result stale and removed its replay link. After loss of the broker result the next action was reconcile, with one dispatch in total. Missing files led to refresh_scope. The service returns advice in memory and performs no replay. These cases cover criterion-linked operations only. No persistent session logging or model injection was enabled.
 
 ### Task `PAOS-NF-09`
 
 - Task: Assemble a task snapshot
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · State and memory
@@ -396,20 +412,20 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Built bounded snapshots against saved task and source revisions.
+- files touched / work locations: packages/contracts/sessions/task-snapshot.ts, sessions/task-snapshot.mts, sessions/service.mts, project-analysis/methodology-evidence.mts, tests/web/app-agent-gateway.test.mts
+- technical value delivered: Repeated file observations and project checks guard against inconsistent reads.
+- product value delivered: Stale checks and missing decisions remain visible as gaps.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Inaccurate snapshot
-- follow-up: Hand off findings to PAOS-NF-10, PAOS-NF-11, PAOS-NF-14, PAOS-NF-15, PAOS-NF-16, PAOS-NF-17, PAOS-NF-21
+- verification evidence: NF09, foreign task, concurrent edit, epoch, deletion and byte limit. tests/web/neural-flow-session.test.mts · 30-12-2026 04:10
+- residual risks: Optimistic capture with selected decision references only.
+- follow-up: Compare the assigned variants using protocol M after approval.
 
 ### Task `PAOS-NF-10`
 
 - Task: Resume work after interruption
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · State and memory
@@ -436,15 +452,15 @@ Each card specifies behavior, negative control and a protocol M measure. The own
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Added a read-only continuation record for four causes.
+- files touched / work locations: packages/contracts/sessions/task-snapshot.ts, sessions/task-snapshot.mts, sessions/service.mts, project-analysis/methodology-evidence.mts, tests/web/app-agent-gateway.test.mts
+- technical value delivered: Pending criteria are separate from reconciliation of unknown results.
+- product value delivered: An unrelated message cannot replace the saved goal.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Replayed action
-- follow-up: Hand off findings to PAOS-NF-22, PAOS-NF-25
+- verification evidence: NF10 and a synthetic App restart with one command dispatch. tests/web/neural-flow-session.test.mts · 30-12-2026 04:10
+- residual risks: No automatic recovery, side effects outside linked checks or real model trials covered.
+- follow-up: Compare the assigned variants using protocol M after approval.
 
 ### Task `PAOS-NF-11`
 

@@ -4,15 +4,15 @@
   "source_plan": "docs/planning/neural-flow-integration.md",
   "timezone": "Europe/Moscow",
   "created_at": "2026-12-30",
-  "status": "planned",
-  "execution_authority": "documentation_only",
+  "status": "in_progress",
+  "execution_authority": "local_implementation_only",
   "tasks": [
     {
       "id": "PAOS-NF-01",
       "stage": 0,
       "priority": "P0",
       "title": "Зафиксировать контроль и правила решения",
-      "status": "planned",
+      "status": "implemented",
       "depends_on": [],
       "owner": "tester",
       "review": "reviewer",
@@ -32,14 +32,16 @@
         "Внешняя ошибка стенда исключает пару с указанием причины.",
         "Если B сама не доставила пакет при исправном стенде и успешной A, засчитать отказ B."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "30-12-2026 03:42",
+      "verification_scope": "offline_synthetic",
+      "evidence": "tests/product_agent_os/test_neural_flow_eval.py"
     },
     {
       "id": "PAOS-NF-02",
       "stage": 0,
       "priority": "P0",
       "title": "Собрать независимые сценарии",
-      "status": "planned",
+      "status": "implemented",
       "depends_on": [
         "PAOS-NF-01"
       ],
@@ -64,14 +66,16 @@
         "Вход не содержит скрытого ответа.",
         "Включить неизменённый проект и изменённую копию."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "30-12-2026 03:42",
+      "verification_scope": "offline_synthetic",
+      "evidence": "tests/product_agent_os/test_neural_flow_eval.py"
     },
     {
       "id": "PAOS-NF-03",
       "stage": 1,
       "priority": "P0",
       "title": "Передать цель в обычный запуск",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-02"
       ],
@@ -93,14 +97,19 @@
         "Пустое поле не создаёт цель.",
         "Проследить доставку в App, отдельно BYOK и recipe без повторной вставки."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:01",
+      "evidence": "tests/web/neural-flow-goal.test.mts",
+      "model_effect": "insufficient_evidence",
+      "human_effect": "not_observed"
     },
     {
       "id": "PAOS-NF-04",
       "stage": 1,
       "priority": "P0",
       "title": "Логика. Уточнить границы задачи",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-02"
       ],
@@ -125,14 +134,19 @@
         "Ясная правка выполняется без интервью.",
         "Вставленный документ не расширяет полномочия."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:01",
+      "evidence": "tests/web/neural-flow-review.test.mts",
+      "model_effect": "insufficient_evidence",
+      "human_effect": "not_observed"
     },
     {
       "id": "PAOS-NF-05",
       "stage": 1,
       "priority": "P0",
       "title": "Философия. Проверить смысл выбора",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-04"
       ],
@@ -155,14 +169,19 @@
         "Необратимый выбор остаётся у владельца.",
         "На простой задаче нет задерживающего вопроса."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:01",
+      "evidence": "tests/web/neural-flow-review.test.mts",
+      "model_effect": "insufficient_evidence",
+      "human_effect": "not_observed"
     },
     {
       "id": "PAOS-NF-06",
       "stage": 1,
       "priority": "P0",
       "title": "Стратегия. Сравнить способы выполнения",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-04"
       ],
@@ -186,14 +205,19 @@
         "У простой задачи есть путь без плана.",
         "Добавить ошибочный план как отрицательный контроль."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:01",
+      "evidence": "tests/web/neural-flow-review.test.mts",
+      "model_effect": "insufficient_evidence",
+      "human_effect": "not_observed"
     },
     {
       "id": "PAOS-NF-07",
       "stage": 1,
       "priority": "P0",
       "title": "Синтез. Связать выводы с фактами",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-04"
       ],
@@ -216,14 +240,19 @@
         "Непроверенное остаётся открытым.",
         "Короткий ответ позволяет воспроизвести проверку."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:01",
+      "evidence": "tests/web/neural-flow-review.test.mts",
+      "model_effect": "insufficient_evidence",
+      "human_effect": "not_observed"
     },
     {
       "id": "PAOS-NF-08",
       "stage": 1,
       "priority": "P0",
       "title": "Проверить четыре фазы и перенос навыка",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-04",
         "PAOS-NF-05",
@@ -248,14 +277,19 @@
         "Отдельно измерить качество решения модели.",
         "Нужны согласие и независимая оценка."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:01",
+      "evidence": "tests/web/neural-flow-review.test.mts",
+      "model_effect": "insufficient_evidence",
+      "human_effect": "not_observed"
     },
     {
       "id": "PAOS-NF-09",
       "stage": 2,
       "priority": "P0",
       "title": "Собрать снимок задачи",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-02"
       ],
@@ -284,14 +318,18 @@
         "Удалённый источник виден как пробел.",
         "Чужой проект исключён."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:10",
+      "evidence": "tests/web/neural-flow-session.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-10",
       "stage": 2,
       "priority": "P0",
       "title": "Продолжить работу после паузы",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-09"
       ],
@@ -315,7 +353,11 @@
         "Неизвестный исход требует сверки.",
         "Незавершённое обязательство и исключение сохранены."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 04:10",
+      "evidence": "tests/web/neural-flow-session.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-11",

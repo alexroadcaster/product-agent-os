@@ -1,4 +1,8 @@
+import {createHash} from 'node:crypto';
 import {normaliseRelativePath} from '../project-inventory/service.mts';
+
+export const runtimeCheckId=(projectId:string,runId:string,operationId:string)=>
+ 'runtime-check-'+createHash('sha256').update(JSON.stringify([projectId,runId,operationId])).digest('hex');
 
 export type TaskPathReference={relativePath:string;revision:string|null;field:string;availability?:string};
 export const sameRelativePath=(a:string,b:string)=>process.platform==='win32'?a.toLowerCase()===b.toLowerCase():a===b;

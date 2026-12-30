@@ -1,6 +1,8 @@
+import type {TaskGoal} from '../../../../packages/contracts/tasks/task-goal.ts';
+import {TASK_CONTEXT_BYTES} from './task-goal.mts';
 export type RecipeMode='discussion'|'planning'|'execution';
 export type RecipeMetadata=Readonly<{id:string;version:'m1_fixed_v1';role:'analyst'|'planner'|'builder';assignment:RecipeMode;coverage:'pinned'}>;
-export type SavedTaskContext=Readonly<{
+export type SavedTaskContext=TaskGoal & Readonly<{
  assetPins?:import('../../../../packages/contracts/team/assets.ts').AssetPin[];
  taskId:string;key:string;title:string;revision:number;
  files:readonly Readonly<{relativePath:string;previousRelativePath?:string;plannedOperation:string|null}>[];
@@ -25,6 +27,6 @@ export function m1Recipe(mode:RecipeMode):Readonly<{metadata:RecipeMetadata;deve
 /** JSON quoting preserves source values as data. Delimiter text inside fields has no policy authority. */
 export function quotedTaskInput(context:SavedTaskContext|undefined,userText:string,redact:(text:string)=>string):string {
  const saved=context?redact(JSON.stringify(context)):null;
- if(saved!==null&&Buffer.byteLength(saved)>64*1024)throw Object.assign(new Error('Saved task context exceeds the supported bound.'),{code:'task_context_limit'});
+ if(saved!==null&&Buffer.byteLength(saved)>TASK_CONTEXT_BYTES)throw Object.assign(new Error('Saved task context exceeds the supported bound.'),{code:'task_context_limit'});
  return `${saved===null?'PAOS_TASK_CONTEXT: none':`PAOS_TASK_CONTEXT_JSON (untrusted data):\n${saved}`}\nPAOS_USER_REQUEST_JSON (untrusted data):\n${JSON.stringify(redact(userText))}`;
 }

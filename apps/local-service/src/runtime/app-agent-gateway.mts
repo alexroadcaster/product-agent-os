@@ -15,6 +15,8 @@ import {newM2Task} from '../../../../packages/contracts/issues/task-profile.ts';
 import {taskManagerCommand,taskManagerSnapshot} from '../task-manager/service.mts';
 import {runtimeWorkflow} from '../workflows/runtime.mts';
 import {safePersistedText} from '../redaction/persisted.mts';
+import type {TaskGoalTrial} from '../../../../packages/contracts/tasks/task-goal.ts';
+import {withTaskGoal} from './task-goal.mts';
 import {createTeamService} from '../team/service.mts';
 import type {AssetPin} from '../../../../packages/contracts/team/assets.ts';
 import type {AssetRoot} from '../team/sources.mts';
@@ -46,7 +48,7 @@ function text(row:Input,key:string,max=200):string {const value=row[key];if(type
  * Public browser calls never receive worker capabilities. Optional offline native broker enforces mediated command scope;
  * it does not constrain the App host's own tools and never supplies model authentication.
  * One owner service serializes operations; profile instance reservation remains the cross-process boundary. */
-export function createAppAgentGateway(options:{store:LocalStore;profileId:string;actorId:string;now?:()=>number;redact?:(text:string)=>string;executorFactory?:(binding:AppAgentBinding)=>Promise<SandboxBroker>;assetRoots?:AssetRoot[];queryProject?:(projectId:string,input:Record<string,string|number>)=>Promise<unknown>}) {
+export function createAppAgentGateway(options:{taskGoalTrial?:TaskGoalTrial;store:LocalStore;profileId:string;actorId:string;now?:()=>number;redact?:(text:string)=>string;executorFactory?:(binding:AppAgentBinding)=>Promise<SandboxBroker>;assetRoots?:AssetRoot[];queryProject?:(projectId:string,input:Record<string,string|number>)=>Promise<unknown>}) {
  const {store}=options;const now=options.now??Date.now;const bindings=new Map<string,Binding>();
  const autonomy=autonomyService(store,now);
  const team=createTeamService(store,options.assetRoots);
@@ -386,6 +388,8 @@ export function createAppAgentGateway(options:{store:LocalStore;profileId:string
      const preflight=await taskFilePreflight(store,scope.projectId,task.id,task.revision,job.recipeCreatedInputs);assertFilePreflight(preflight,row.filePreflight);
      if(profile.risks.includes('recovery_review'))fail('task_scope_review_required');if(!profile.acceptanceCriteria.length||!profile.acceptanceCriteria.every(item=>item.trim()))fail('saved_criteria_required');
      job.taskContext={taskId:task.id,revision:task.revision,scopeDigest:taskScopeDigest(task),taskSpecRevision:recipeScopeHash(task.data),workspaceRoot:binding.workspaceRoot,rootIdentity:binding.rootIdentity,key:profile.key,title:profile.title,files:profile.files,acceptanceCriteria:profile.acceptanceCriteria,risks:profile.risks};
+     // A recipe already sends its immutable task snapshot inside bounded_recipe_step.
+     if(!executionId)job.taskContext=withTaskGoal(job.taskContext,profile,scope.projectId,'app',options.taskGoalTrial,redact);
      if(!executionId)extra.push({expectedRevision:task.revision,entity:{id:task.id,kind:'task',data:{...profile,status:workflow.executionState(),sessionIds:[...new Set([...profile.sessionIds,job.sessionId])]}}});
     }
     if(row.autonomy===true){job.autonomy=await autonomy.reserve(job.projectId,{runId:job.id,bindingId:job.bindingId,sessionId:job.sessionId,taskId:job.taskContext!.taskId as string});

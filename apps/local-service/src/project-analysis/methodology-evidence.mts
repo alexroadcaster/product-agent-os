@@ -4,6 +4,9 @@ import {assertCurrentSourceProject,inventoryScopeFingerprint} from '../project-i
 import {captureTaskFiles,type FileSnapshot} from '../runtime/app-agent-files.mts';
 import type {LocalStore,Project,StoredEntity} from '../storage/local-store.mts';
 import type {MethodologyEvidenceView,MethodologyTechnicalState} from '../../../../packages/contracts/methodology-workspace.ts';
+import {reviewTask,type ReviewInput,type ReviewMode} from '../../../../packages/contracts/issues/task-review.ts';
+import {safeVisibleValue} from '../redaction/persisted.mts';
+import {runtimeCheckId} from '../artifacts/references.mts';
 
 export type MethodologyCheckPin = {
   criterionId:string; taskSpecRevision:string; sourceRevision:string; inputDigest:string;
@@ -30,11 +33,14 @@ export function methodologyCriteria(task:StoredEntity):string[] {
 
 export async function currentMethodologyScope(store:LocalStore,projectId:string,taskId:string) {
   const {project,task}=await store.runtimeFileScope(projectId,taskId);
-  if (!project || !task || task.kind!=='task' || task.deleted) fail('TASK_NOT_FOUND');
+  if (!project || project.id!==projectId || !task || task.projectId!==projectId || task.id!==taskId ||
+      task.kind!=='task' || task.deleted) fail('TASK_NOT_FOUND');
   const files=Array.isArray(task.data.files)?task.data.files:[];
-  const sourceRevision=methodologySourceRevision(project,await captureTaskFiles(project,files));
+  const captured=await captureTaskFiles(project,files);
+  const sourceRevision=methodologySourceRevision(project,captured);
   await assertCurrentSourceProject(store,project,task);
-  return {project,task,sourceRevision,taskSpecRevision:recipeScopeHash(task.data)};
+  return {project,task,sourceRevision,taskSpecRevision:recipeScopeHash(task.data),
+    sourceStates:captured.map(file=>file.kind)};
 }
 
 export async function pinMethodologyCheck(store:LocalStore,projectId:string,taskId:string,criterionId:unknown,
@@ -50,6 +56,24 @@ export async function pinMethodologyCheck(store:LocalStore,projectId:string,task
 }
 
 export type MethodologyObservation = {runId:string;operationId:string;decision:string|null;state:string;exitCode:number|null;criterionCheck:MethodologyCheck};
+
+type ReviewSuggestion=Pick<ReviewInput,'documents'|'interpretation'|'recommendation'|'ambiguity'|
+  'irreversible'|'tradeoff'|'plan'>;
+
+/** Local experiment. Suggestions are never an authority for scope, proof, or a decision. */
+export async function reviewSavedTask(store:LocalStore,
+  scope:{projectId:string;taskId:string;taskRevision:number;profileId:string},
+  mode:ReviewMode, suggestion:ReviewSuggestion) {
+  const {projectId,taskId,taskRevision,profileId}=scope;
+  const task=await store.get(projectId,taskId);
+  if (!task || task.deleted || task.kind!=='task' || task.revision!==taskRevision) fail('METHODOLOGY_TASK_STALE');
+  const evidence=await readMethodologyEvidence(store,projectId,taskId,taskRevision,profileId);
+  const draft=reviewTask({...suggestion,projectId,taskId,taskRevision,evidence,
+    request:String(task.data.title),criteria:methodologyCriteria(task)},mode);
+  const claims=draft.claims?.map(row=>({...row,artifactId:row.reproduce
+    ? runtimeCheckId(projectId,row.reproduce.runId,row.reproduce.operationId) : null}));
+  return safeVisibleValue({...draft,...(claims ? {claims} : {})});
+}
 
 /** Read only authenticated broker results. The owner-reviewed link defines applicability, while the receipt supplies the outcome. */
 export async function readMethodologyEvidence(store:LocalStore,projectId:string,taskId:string,expectedRevision?:number,

@@ -10,6 +10,8 @@ import {safePersistedText} from '../redaction/persisted.mts';
 import {taskFilePreflight,assertFilePreflight} from './task-file-preflight.mts';
 import { bindProject } from '../adapters/project-sources.ts';
 import type {SavedTaskContext} from './m1-recipe.mts';
+import type {TaskGoalTrial} from '../../../../packages/contracts/tasks/task-goal.ts';
+import {withTaskGoal} from './task-goal.mts';
 
 export class LiveGatewayError extends Error {
   readonly code: string;
@@ -18,6 +20,7 @@ export class LiveGatewayError extends Error {
 
 /** HTTP receives opaque IDs only. The trusted local store supplies root/account scope before any RPC. */
 export function createLiveGateway(options: Readonly<{
+  taskGoalTrial?: TaskGoalTrial;
   store: LocalStore; profileId: string; actorId: string;
   rpcFactory: () => Promise<RuntimeRpc>;
   isEnabled?: () => boolean; providerAuthority?: () => boolean;
@@ -38,6 +41,7 @@ export function createLiveGateway(options: Readonly<{
   const persistence=createRuntimeStoragePorts(options.store,{actorId:options.actorId});
   const broker=createConnectionBroker({profileId:options.profileId,store:options.credentialStore,
     request: async (method,params)=>{if(!rpc)throw new LiveGatewayError('runtime_disconnected');return rpc.request(method,params);}});
+  const redact=(text:string)=>safePersistedText(broker.redact(options.redact?.(text)??text));
   const admitted=()=>options.isEnabled?.()===true && options.providerAuthority?.()===true;
   const publicRun=(run:Record<string,unknown>)=>{const {accountId,inputDigest,scopeDigest,targetRevision,...visible}=run;return visible;};
   const connectionStatus=()=>({...broker.snapshot(),verified:broker.snapshot().state==='connected',
@@ -120,9 +124,10 @@ export function createLiveGateway(options: Readonly<{
           const pinKey=`${found.id}:${requiredText(input,'clientMessageId')}`;const cached=sendPins.get(pinKey);
           pinned=cached?.taskId===taskId?cached:{taskId,scopeDigest:previous?.taskId===taskId?previous.scopeDigest??undefined:taskScopeDigest(task),
             targetRevision:previous?.taskId===taskId?previous.targetRevision:task.revision,workflowSnapshot:previous?.workflowSnapshot??workflow.snapshot,
-            taskContext:{taskId,key:profile.key,title:profile.title,revision:previous?.taskId===taskId?previous.targetRevision??task.revision:task.revision,
+            taskContext:withTaskGoal({taskId,key:profile.key,title:profile.title,revision:previous?.taskId===taskId?previous.targetRevision??task.revision:task.revision,
               files:profile.files.map((file)=>({relativePath:file.relativePath,previousRelativePath:file.previousRelativePath,plannedOperation:file.plannedOperation})),
-              acceptanceCriteria:[...profile.acceptanceCriteria],risks:[...profile.risks],assetPins:await createTeamService(options.store).assignmentPins(found.projectId,profile.agentAssignments)}};
+              acceptanceCriteria:[...profile.acceptanceCriteria],risks:[...profile.risks],assetPins:await createTeamService(options.store).assignmentPins(found.projectId,profile.agentAssignments)},
+              profile,found.projectId,'byok',options.taskGoalTrial,redact)};
           sendPins.set(pinKey,pinned as {taskId:string;scopeDigest?:string;targetRevision?:number;taskContext:SavedTaskContext});
         }
         return publicRun(await coordinator.send({bindingId:found.id,clientMessageId:requiredText(input,'clientMessageId'),input:safePersistedText(requiredText(input,'input')),...pinned}));
@@ -155,7 +160,7 @@ export function createLiveGateway(options: Readonly<{
         coordinator=createRuntimeCoordinator({rpc,persistence,isEnabled:admitted,authorizeDispatch:(binding)=>broker.authorize(binding.accountId),
           onEvent:(event)=>options.onEvent?.(event.kind==='run'?{...event,run:publicRun(event.run as Record<string,unknown>)}:event),
           createStreamRedactor:()=>broker.createStreamRedactor(),
-          redact:(text)=>safePersistedText(broker.redact(options.redact?.(text)??text)),domainTool:options.domainTool,dynamicTools:options.dynamicTools});
+          redact,domainTool:options.domainTool,dynamicTools:options.dynamicTools});
         for(const project of await options.store.projects())for(const recovered of await persistence.recoverable(project.id)) {
           // M1 has one global run. Multiple unresolved durable runs require explicit repair.
           await coordinator.restoreRecovery({...recovered,accountId:broker.accountScopeId()??''});bindings.set(recovered.binding.id,recovered.binding);

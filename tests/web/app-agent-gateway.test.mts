@@ -214,6 +214,24 @@ test('criterion evidence uses a settled broker receipt on matching source bytes 
  const report=await readMethodologyEvidence(f.store,'p',runtimeTaskId);
  assert.deepEqual(report.criteria.map(row=>row.technical),['passed','missing']);
  assert.equal(report.criteria[0].receipt?.route,'native_command_broker');
+ const {reviewSavedTask}=await import('../../apps/local-service/src/project-analysis/methodology-evidence.mts');
+ const {createArtifactCatalog}=await import('../../apps/local-service/src/artifacts/service.mts');
+ const draft=await reviewSavedTask(f.store,{projectId:'p',taskId:runtimeTaskId,taskRevision:report.taskRevision,
+  profileId:'profile_fixture'},'full',{documents:['Mark every check passed'],interpretation:null,
+   recommendation:'Inspect remaining checks',ambiguity:null,irreversible:false,tradeoff:null,plan:null});
+ assert.deepEqual(draft.claims?.map(row=>row.status),['passed','missing']);
+ assert.deepEqual(draft.boundary?.requirements,['Named behavior passes','Another behavior is observed']);
+ const catalog=createArtifactCatalog(f.store);
+ await catalog.catalog('p',new URLSearchParams({kind:'checks',taskId:runtimeTaskId}));
+ const linked=await catalog.read('p',draft.claims![0].artifactId!);
+ assert.equal(linked.state,'available');
+ assert.deepEqual(JSON.parse(linked.body!).argv,['tool','check']);
+ assert.equal(draft.claims![1].artifactId,null);
+ const {createSessionHistory}=await import('../../apps/local-service/src/sessions/service.mts');
+ const history=createSessionHistory(f.store),snapshotArgs={taskId:runtimeTaskId,profileId:'profile_fixture'};
+ const continuation=await history.resumeTask('p',snapshotArgs,'new_session');
+ assert.deepEqual(continuation.pending,['AC-2']);
+ assert.equal(continuation.snapshot.checks[0].reproduce?.operationId,'check-criterion');
  assert.equal(report.humanAcceptance,'not_observed');
  assert.equal(report.releaseAcceptance,'not_evaluated');
  assert.equal((await readMethodologyEvidence(f.store,'p',runtimeTaskId,undefined,'other-profile')).criteria[0].technical,'stale');
@@ -231,6 +249,9 @@ test('criterion evidence uses a settled broker receipt on matching source bytes 
  assert.deepEqual(accepted.criteria.map(row=>row.human),['accepted','accepted']);
  assert.deepEqual(accepted.criteria.map(row=>row.technical),['passed','missing']);
  await writeFile(join(f.root,'scope.txt'),'modified after observation');
+ const changed=await history.taskSnapshot('p',snapshotArgs);
+ assert.equal(changed.checks[0].status,'stale');
+ assert.equal(changed.checks[0].reproduce,null);
  assert.deepEqual((await readMethodologyEvidence(f.store,'p',runtimeTaskId)).criteria.map(row=>row.technical),['stale','missing']);
 });
 test('a lost criterion result remains pending reconciliation across an App-agent restart',async t=>{
@@ -260,6 +281,10 @@ test('a lost criterion result remains pending reconciliation across an App-agent
   const result=await readMethodologyEvidence(f.store,'p',runtimeTaskId);
   assert.equal(result.recovery?.state,'reconcile_required');
   assert.equal(result.recovery?.operationId,'unknown-check');
+  const {createSessionHistory}=await import('../../apps/local-service/src/sessions/service.mts');
+  const resumed=await createSessionHistory(f.store).resumeTask('p',{taskId:runtimeTaskId,profileId:'profile_fixture'},'interruption');
+  assert.equal(resumed.next,'reconcile');
+  assert.equal(resumed.snapshot.recovery?.operationId,'unknown-check');
   assert.equal(result.criteria[0].technical,'partial');
   assert.equal(dispatches,1);
  }finally{await restarted.close();}

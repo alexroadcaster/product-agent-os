@@ -2,7 +2,7 @@
 
 ## Neural Flow — проект интеграции, 30.12.2026
 
-[Матрица PAOS-NF-01–25](docs/planning/neural-flow-integration.md) · [JSON](docs/planning/neural-flow-integration.json) · [Исследование](docs/ai/neural-flow.md). Все задачи planned. Первые проверки — контроль 01–02, цель 03–05 и состояние 09–10. Реализация и вызовы моделей не запущены. Решение PMETH-25 сохраняется.
+[Матрица PAOS-NF-01–25](docs/planning/neural-flow-integration.md) · [JSON](docs/planning/neural-flow-integration.json) · [Исследование](docs/ai/neural-flow.md). 01–02 реализованы и проверены на синтетических примерах. 03–10 в работе. Локально проверены передача цели, четыре фазы, снимок и продолжение. Далее — [11, факты и решения владельца](docs/planning/neural-flow-integration.md#task-paos-nf-11). Оценка моделей и проверка с людьми остаются открытыми. Решение PMETH-25 сохраняется.
 
 ## FUNC-G07 — техническая часть завершена; F23 ожидает решения пользователя, 16.11.2026
 

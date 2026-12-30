@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Исследование](../ai/neural-flow.md) · [Сценарии сообщества](../insights/neural-flow.md) · [Задачи и связи](neural-flow-integration.json) · [Каталог](index.md)
 
-Все 25 задач запланированы. Решение о запуске разработки, платные вызовы, подключение внешних инструментов, участие людей, публикация и изменение PMETH-25 не входят в этот план как выданные разрешения. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
+Этап 0 реализован локально на синтетических данных. Восемь задач (03–10) в работе, ещё 15 запланированы. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
 
 **Самая дешёвая проверка.** После 01–02 дать человеку и агенту одну синтетическую задачу о выборе между скоростью старта и доступностью карты. Сравнить обычную постановку и явную цель (03). На новой копии изменить решение и проверить продолжение (09–10). Параллельно проверить смысл открытого вопроса (04–05). Если все варианты одинаково восстанавливают состояние и дают объяснимое решение, отложить усложнение до появления воспроизводимого сбоя. Пилот проверяет стенд и направление, его недостаточно для вывода о пользе.
 
@@ -42,15 +42,17 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 ## Этап 0 · Контроль и эталоны
 
+Из корня выполнить `python -B -m tests.product_agent_os.neural_flow_eval`. Локальная квитанция в `artifacts/research/neural-flow-stage0-67055a66.json` (исключена из Git). Контроль подбирает настройку по последнему утверждённому решению через заранее заданную таблицу. Для каждого из восьми снимков проверены порядки AB и BA без вмешательства. Три диагностические пары учитываются отдельно. Открытые синтетические примеры калибруют оценку. Для слепого испытания нужны новые закрытые задачи и изоляция оценщика. Влияние на модели — `insufficient_evidence`.
+
 ### Task `PAOS-NF-01`
 
 - Task: Зафиксировать контроль и правила решения
-- Status: planned
+- Status: implemented
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Контроль и эталоны
 - Validator target: detailed task blocks
-- Date and time of task implementation: pending_execution_timestamp
+- Date and time of task implementation: 30-12-2026 03:42
 - Depends on: —
 - Blocks: PAOS-NF-02
 - Source: PMETH-24 · [Neural Flow](../ai/neural-flow.md)
@@ -72,25 +74,25 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
-- actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Невоспроизводимый выигрыш
+- status: implemented
+- what was done: Реализованы автономный контроль, оценка пар, остановка и имитация сбоев.
+- files touched / work locations: tests/product_agent_os/neural_flow_eval.py, EVALS.md, TEST.md, artifacts/research
+- technical value delivered: Различаются внешняя ошибка, отказ доставки и восстановление контроля.
+- product value delivered: Защита от завышения успеха за счёт пропуска отказов.
+- actual implementation date and time: 30-12-2026 03:42
+- verification evidence: 16/16 повторяемых контрольных пар. Пробы дали excluded, only_A и both_pass. tests.product_agent_os.test_neural_flow_eval (12/12).
+- residual risks: Фактическая стоимость провайдера, доставка и ответы моделей не измерялись.
 - follow-up: Передать результаты в PAOS-NF-02
 
 ### Task `PAOS-NF-02`
 
 - Task: Собрать независимые сценарии
-- Status: planned
+- Status: implemented
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Контроль и эталоны
 - Validator target: detailed task blocks
-- Date and time of task implementation: pending_execution_timestamp
+- Date and time of task implementation: 30-12-2026 03:42
 - Depends on: PAOS-NF-01
 - Blocks: PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
 - Source: PMETH-24 · [Neural Flow](../ai/neural-flow.md)
@@ -112,22 +114,32 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
-- actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Утечка ответа в подсказку
+- status: implemented
+- what was done: Собраны четыре семейства проектов с парными снимками, отдельной выдачей входа и оценкой.
+- files touched / work locations: tests/product_agent_os/neural_flow_cases.py, tests/product_agent_os/neural_flow_eval.py
+- technical value delivered: Два проекта для разработки и два для отложенной проверки. Устаревшие решения и лишние изменения отклоняются.
+- product value delivered: Обнаруживает потерю доступа к карте и снятие маскировки при экспорте.
+- actual implementation date and time: 30-12-2026 03:42
+- verification evidence: Приняты 8 эталонов. Отклонены 8 дефектных ответов по ожидаемой причине. tests.product_agent_os.test_neural_flow_eval (12/12).
+- residual risks: Синтетические случаи видны в исходниках. Слепой перенос не проверен.
 - follow-up: Передать результаты в PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
 
 ## Этап 1 · Совместное решение
 
+Локальная проверка · 30.12.2026 · база 67055a66 с изменениями рабочей копии. Карточки остаются in_progress до проверок M и H. Внешних вызовов, испытаний с людьми, активации интерфейса и выпуска не было. В тестах использованы сохранённые карточки, имитация RPC и локальный обработчик App.
+
+03 · Только доверенные зависимости startLocalService принимают taskGoalTrial. Указать projectId, route (app или byok) и field (productValue или technicalValue). Для контроля и отката запустить заново без параметра. Уже созданное задание сохраняет свой вход. При пустом значении, срабатывании фильтра, несовпадении области или превышении лимита остаётся прежний контекст. Если непустая цель назначена и не доставлена, учитывать как отказ в назначенной ветке. В recipe уже передаются оба значения. Это проверка совместимости, сравнивать один фактор здесь нельзя.
+
+04–07 · reviewSavedTask читает критерии сохранённой задачи и наблюдения брокера для выбранного профиля. reviewTask формирует черновик по явно заданным неопределённости и альтернативам. Через Decisions можно вернуть предложение или ответить на уточнение. Черновик не даёт полномочий. Для завершённой проверки запросить список проверок задачи и открыть соответствующий artifactId в каталоге артефактов. Перед повторением команды сверить версию исходников и окружение. Пропуски, устаревшие данные и незавершённые проверки остаются открытыми.
+
+08 · Локальный запуск `node tests/web/neural-flow-study.mts` выводит семь вариантов для организатора. В примере с картой прямой ответ занимает 121 байт, полный и адаптивный по 1082. При исключении логики, смысла выбора, стратегии или синтеза получается соответственно 726, 909, 771 и 961 байт. Измерен размер сериализованного черновика. По нему нельзя оценить число токенов, качество или время выполнения. Исходный подход представлен четырьмя фазами без дословного воспроизведения старого промпта.
+
+Для H получить отдельное согласие. Показать участнику только назначенный вариант, затем закрыть его. Зафиксировать самостоятельное объяснение и отдельно решение новой задачи об экспорте без AI. Два независимых оценщика вслепую отмечают цель, пользователя, ограничение, альтернативу, риск и условие пересмотра. Записать разногласия до согласования. Не показывать участнику набор организатора и ключи. Пока проверены только синтетические оценки. Выводы M и H вести раздельно.
+
 ### Task `PAOS-NF-03`
 
 - Task: Передать цель в обычный запуск
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Совместное решение
@@ -154,20 +166,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Введён локальный выбор одного поля для одного проекта и маршрута. По умолчанию выключен.
+- files touched / work locations: apps/local-service/src/runtime/task-goal.mts, packages/contracts/tasks/task-goal.ts, main.mts, app-agent-gateway.mts, live-gateway.mts, m1-recipe.mts, tests/web/recipe-fixture.mts
+- technical value delivered: Обычные App и BYOK получают только выбранное сохранённое поле. В recipe остаётся зафиксированная карточка.
+- product value delivered: В тесте требование о доступе к карте доходит до обработчика задания.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Потеря смысла
-- follow-up: Передать результаты в PAOS-NF-25
+- verification evidence: App claim и BYOK turn/start, повторы, отключение, изоляция проекта и маршрута, лимит и фильтрация. Для примера +63 / +62 байта. tests/web/neural-flow-goal.test.mts · 30-12-2026 04:01
+- residual risks: Нужна проверка соблюдения цели в выполненном решении.
+- follow-up: Сравнить по M и H после отдельного допуска. Вывод о пользе открыт.
 
 ### Task `PAOS-NF-04`
 
 - Task: Логика. Уточнить границы задачи
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Совместное решение
@@ -194,20 +206,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Разделены запрос, сохранённые требования, трактовка, документы и открытый вопрос.
+- files touched / work locations: packages/contracts/issues/task-review.ts, project-analysis/methodology-evidence.mts
+- technical value delivered: Проверены прямой ответ и разбор одного запроса на тех же данных.
+- product value delivered: Вставленное предложение не становится требованием. Простая правка обходится без интервью.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Ложное требование
-- follow-up: Передать результаты в PAOS-NF-05, PAOS-NF-06, PAOS-NF-07, PAOS-NF-08
+- verification evidence: NF04, NF08 и чтение критериев из сохранённой задачи. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Неоднозначность явно задаёт автор сценария. Распознавание в свободном диалоге не проверено.
+- follow-up: Сравнить по M и H после отдельного допуска. Вывод о пользе открыт.
 
 ### Task `PAOS-NF-05`
 
 - Task: Философия. Проверить смысл выбора
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Совместное решение
@@ -234,20 +246,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Разделены рекомендация, предположение и вопрос. Проверены возврат и свободный ответ через Decisions.
+- files touched / work locations: packages/contracts/issues/task-review.ts, tests/web/neural-flow-review.test.mts
+- technical value delivered: Чужой проект, задача, версия или идентификатор решения отклоняются.
+- product value delivered: Ответ снимает предложение и возвращает его на пересмотр без запуска работ.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Навязанный выбор
-- follow-up: Передать результаты в PAOS-NF-08
+- verification evidence: NF05, product/return и clarification/answer в синтетическом хранилище, ноль вызовов исполнителя. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Понимание, давление подсказки и время человека не измерялись.
+- follow-up: Сравнить по M и H после отдельного допуска. Вывод о пользе открыт.
 
 ### Task `PAOS-NF-06`
 
 - Task: Стратегия. Сравнить способы выполнения
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Совместное решение
@@ -274,20 +286,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Добавлены план с альтернативой и условием пересмотра, изменение одного шага и запись до/после.
+- files touched / work locations: packages/contracts/workflows/plan-review.ts, packages/contracts/issues/task-review.ts
+- technical value delivered: Устаревший шаг и повтор ID отклоняются. Соседняя правка сохраняется.
+- product value delivered: Простая задача может обойтись без плана.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Избыточный план
-- follow-up: Передать результаты в PAOS-NF-08, PAOS-NF-21
+- verification evidence: NF06, переход /v1/map → /v2/map при одновременном изменении шага layout. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Проверен черновик. Автоматического применения к recipe нет.
+- follow-up: Сравнить по M и H после отдельного допуска. Вывод о пользе открыт.
 
 ### Task `PAOS-NF-07`
 
 - Task: Синтез. Связать выводы с фактами
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Совместное решение
@@ -314,20 +326,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Связаны критерий, версия, результат и идентификатор проверки в каталоге артефактов.
+- files touched / work locations: packages/contracts/artifacts/claim-table.ts, project-analysis/methodology-evidence.mts, artifacts/references.mts, artifacts/service.mts, tests/web/app-agent-gateway.test.mts
+- technical value delivered: Смена области, отсутствие квитанции, восстановление и устаревшие данные не дают положительного зачёта.
+- product value delivered: Проверку можно найти по идентификатору. Успешный модульный тест оставляет видимость меню открытой.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Ложное завершение
-- follow-up: Передать результаты в PAOS-NF-08, PAOS-NF-17
+- verification evidence: NF07 и чтение команды из каталога после выполнения синтетическим брокером. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Содержательную связь команды и критерия проверяет человек. Приёмка интерфейса остаётся отдельной.
+- follow-up: Сравнить по M и H после отдельного допуска. Вывод о пользе открыт.
 
 ### Task `PAOS-NF-08`
 
 - Task: Проверить четыре фазы и перенос навыка
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Совместное решение
@@ -354,22 +366,26 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Подготовлены семь вариантов, отдельное задание на перенос и сравнение двух оценок по шести признакам.
+- files touched / work locations: tests/web/neural-flow-study.mts, tests/web/neural-flow-review.test.mts
+- technical value delivered: Одинаковый вход и удаление по одной фазе. Отсутствие согласия, повтор оценщика и неполная рубрика отклоняются.
+- product value delivered: Расхождения видны отдельно от совпавших оценок.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Красивый ответ маскирует непонимание
-- follow-up: Передать результаты в PAOS-NF-25
+- verification evidence: NF08, только синтетические баллы и проверка состава вариантов. tests/web/neural-flow-review.test.mts · 30-12-2026 04:01
+- residual risks: Нет независимых участников и результатов M/H. Согласие и независимость нельзя установить по идентификатору.
+- follow-up: Сравнить по M и H после отдельного допуска. Вывод о пользе открыт.
 
 ## Этап 2 · Состояние и память
+
+Локальный вызов createSessionHistory(store).taskSnapshot(projectId, {taskId, profileId, decisionIds, byteLimit}) возвращает paos_task_snapshot_v1. Ссылки на решения выбираются явно и необязательны. Полнота относится только к запрошенной области. Отсутствующий или исключённый источник, неизвестная ссылка, ограниченная история и пустая продуктовая цель отмечаются как пробелы. При смене проекта, задачи, источника или полномочий несогласованные данные отбрасываются. Лимит по умолчанию 65 536 байт UTF-8 после сериализации. При переполнении остаётся пустой partial. Тексты переписки и файлов не копируются. Перед выполнением нужна штатная проверка допуска.
+
+Журнал синтетических продолжений · resumeTask принимает те же параметры и причину. Сжатие, новая сессия, смена модели и обрыв сохранили цель о карте, исключение об офлайн-режиме и открытый AC-1. При подтверждённом AC-1 в работе остался только AC-2. После изменения файла прежняя проверка получила stale и потеряла ссылку на воспроизведение. При потере результата команды после перезапуска получено reconcile, за весь сценарий состоялся один запуск команды. Удалённый файл дал refresh_scope. Сервис возвращает рекомендацию в памяти без повторного исполнения. Охвачены только действия, связанные с критериями. Постоянный журнал и отправка снимка модели не включены.
 
 ### Task `PAOS-NF-09`
 
 - Task: Собрать снимок задачи
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Состояние и память
@@ -396,20 +412,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Собран ограниченный по размеру снимок с версиями задачи и источников.
+- files touched / work locations: packages/contracts/sessions/task-snapshot.ts, sessions/task-snapshot.mts, sessions/service.mts, project-analysis/methodology-evidence.mts, tests/web/app-agent-gateway.test.mts
+- technical value delivered: Повторные чтения файлов и сверки проекта отсекают несогласованные результаты.
+- product value delivered: Устаревшие проверки и пропущенные решения остаются видимыми.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Недостоверный снимок
-- follow-up: Передать результаты в PAOS-NF-10, PAOS-NF-11, PAOS-NF-14, PAOS-NF-15, PAOS-NF-16, PAOS-NF-17, PAOS-NF-21
+- verification evidence: NF09, чужая задача, параллельная правка, смена полномочий, удаление и размер. tests/web/neural-flow-session.test.mts · 30-12-2026 04:10
+- residual risks: Чтение оптимистическое. Охвачены только выбранные решения.
+- follow-up: После допуска сравнить варианты по протоколу M.
 
 ### Task `PAOS-NF-10`
 
 - Task: Продолжить работу после паузы
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Состояние и память
@@ -436,15 +452,15 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Добавлен доступный для чтения результат продолжения для четырёх причин.
+- files touched / work locations: packages/contracts/sessions/task-snapshot.ts, sessions/task-snapshot.mts, sessions/service.mts, project-analysis/methodology-evidence.mts, tests/web/app-agent-gateway.test.mts
+- technical value delivered: Открытые критерии отделены от сверки неизвестного исхода.
+- product value delivered: Посторонний вопрос не меняет сохранённую цель.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Повтор действия
-- follow-up: Передать результаты в PAOS-NF-22, PAOS-NF-25
+- verification evidence: NF10 и перезапуск синтетического App с единственным запуском команды. tests/web/neural-flow-session.test.mts · 30-12-2026 04:10
+- residual risks: Не проверены автоматическое восстановление, действия вне связанных проверок и реальные модели.
+- follow-up: После допуска сравнить варианты по протоколу M.
 
 ### Task `PAOS-NF-11`
 
