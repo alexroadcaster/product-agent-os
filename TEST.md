@@ -1,5 +1,9 @@
 # TEST.md
 
+## PAOS-NF-17–20 — независимые проверки
+
+`node --test --test-concurrency=1 tests/web/neural-flow-quality.test.mts` — 4/4 после исправления потери истории при исключении. До этого вместе с `tests/web/neural-flow-review.test.mts` и `tests/web/neural-flow-context.test.mts` — 15/15. `npm.cmd run check:web-m1` — 0. Снимки меню синтетические.
+
 ## PAOS-NF-14–16 — контекст и чтение
 
 `node --test --test-concurrency=1 tests/web/neural-flow-context.test.mts` — 3/3 после расширения проверки каталога. До расширения вместе с `tests/web/neural-flow-memory.test.mts` — 10/10. `npm.cmd run check:web-m1` — 0. Только локальные входы.

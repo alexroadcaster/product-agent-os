@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Research](../ai/neural-flow.en.md) · [Community cases](../insights/neural-flow.en.md) · [Tasks and dependencies](neural-flow-integration.en.json) · [Catalog](index.en.md)
 
-Stage 0 is implemented locally with synthetic inputs. 03–16 are in progress with local checks. Planned tasks remaining — 9. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
+Stage 0 is implemented locally with synthetic inputs. 03–20 are in progress with local checks. Planned tasks remaining — 5. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
 
 **Cheapest test.** After 01–02, use one synthetic startup-speed versus map-availability decision with a person and an agent. Compare current framing with explicit intent (03). On a fresh copy change the decision and test resumption (09–10). Separately assess the open question (04–05). If all variants recover state and support explanation equally well, defer complexity until a reproducible failure. This pilot checks the setup and direction only.
 
@@ -719,7 +719,7 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 ### Task `PAOS-NF-17`
 
 - Task: Verify outcomes independently
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Quality and correction
@@ -746,20 +746,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Bound the criterion and observation through pinMethodologyCheck.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: File and profile changes invalidate evidence.
+- product value delivered: Empty or unknown items fail independently of owner input.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Manual note misread as test
-- follow-up: Hand off findings to PAOS-NF-18, PAOS-NF-19, PAOS-NF-21, PAOS-NF-24
+- verification evidence: NF17, two observations, file and profile drift, unavailable observer · 30-12-2026 05:07
+- residual risks: Synthetic visible IDs only, no actual UI observation.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-18`
 
 - Task: Bound self-correction
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Quality and correction
@@ -786,20 +786,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Replayed control, blind retry and correction from new signals.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Limits include failures and interruptions.
+- product value delivered: The first verified answer survives a worse retry.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Damaged correct answer
-- follow-up: Hand off findings to PAOS-NF-21, PAOS-NF-25
+- verification evidence: NF18, rescue, regression, duplicate signal and interruption · 30-12-2026 05:07
+- residual risks: Cost is call count only. Model quality is unknown.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-19`
 
 - Task: Test independent review
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Quality and correction
@@ -826,20 +826,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Prepared four arms with shared tests and budget.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Fresh reviewers receive the original task and revision without the author conclusion.
+- product value delivered: Disputes stay visible. Misses and filtered false alarms are separate.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Lost disputed finding
-- follow-up: Hand off findings to PAOS-NF-22, PAOS-NF-25
+- verification evidence: NF19, two defects, false alarm and dispute · 30-12-2026 05:07
+- residual risks: No live reviewers or owner time measurements.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-20`
 
 - Task: Test targeted Skills
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Quality and correction
@@ -866,15 +866,15 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Compared control, general, targeted and irrelevant text in new Node processes.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Discovery, selection and application are separate events under shared rules.
+- product value delivered: The nearby task skips the targeted procedure.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Redundant instructions
-- follow-up: Hand off findings to PAOS-NF-24
+- verification evidence: NF20, matched extra bytes, menu and toolbar · 30-12-2026 05:07
+- residual risks: Scripted traces do not prove Skill activation in Codex.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ## Stage 5 · Cost and scale
 

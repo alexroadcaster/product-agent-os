@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Исследование](../ai/neural-flow.md) · [Сценарии сообщества](../insights/neural-flow.md) · [Задачи и связи](neural-flow-integration.json) · [Каталог](index.md)
 
-Этап 0 реализован локально на синтетических данных. 03–16 в работе, проверены локальные сценарии. Осталось запланированных задач — 9. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
+Этап 0 реализован локально на синтетических данных. 03–20 в работе, проверены локальные сценарии. Осталось запланированных задач — 5. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
 
 **Самая дешёвая проверка.** После 01–02 дать человеку и агенту одну синтетическую задачу о выборе между скоростью старта и доступностью карты. Сравнить обычную постановку и явную цель (03). На новой копии изменить решение и проверить продолжение (09–10). Параллельно проверить смысл открытого вопроса (04–05). Если все варианты одинаково восстанавливают состояние и дают объяснимое решение, отложить усложнение до появления воспроизводимого сбоя. Пилот проверяет стенд и направление, его недостаточно для вывода о пользе.
 
@@ -719,7 +719,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 ### Task `PAOS-NF-17`
 
 - Task: Ввести независимую проверку результата
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Качество и коррекция
@@ -746,20 +746,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Оценщик связывает критерий и наблюдение через pinMethodologyCheck.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Изменение файла или профиля делает результат устаревшим.
+- product value delivered: Пустые и неизвестные пункты выявляются независимо от решения человека.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Ручная отметка выглядит тестом
-- follow-up: Передать результаты в PAOS-NF-18, PAOS-NF-19, PAOS-NF-21, PAOS-NF-24
+- verification evidence: NF17, два наблюдения, смена файла и профиля, недоступность · 30-12-2026 05:07
+- residual risks: Проверялся набор видимых ID, реальный интерфейс не наблюдался.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ### Task `PAOS-NF-18`
 
 - Task: Ограничить самокоррекцию
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Качество и коррекция
@@ -786,20 +786,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Воспроизведены контроль, слепой повтор и коррекция по новому сигналу.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Лимит охватывает ошибки и прерывания.
+- product value delivered: Первый подтверждённый ответ сохраняется при ухудшении.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Порча верного ответа
-- follow-up: Передать результаты в PAOS-NF-21, PAOS-NF-25
+- verification evidence: NF18, исправление, регрессия, повтор сигнала и исключение · 30-12-2026 05:07
+- residual risks: Цена выражена числом вызовов, качество модели не оценивалось.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ### Task `PAOS-NF-19`
 
 - Task: Испытать независимое ревью
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Качество и коррекция
@@ -826,20 +826,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Собраны пакеты четырёх веток с общими тестами и бюджетом.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Свежая ветка получает исходное задание и ревизию без вывода автора.
+- product value delivered: Споры остаются видимыми, пропуск измеряется отдельно от фильтра ложных тревог.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Потеря спорной находки
-- follow-up: Передать результаты в PAOS-NF-22, PAOS-NF-25
+- verification evidence: NF19, два дефекта, ложная тревога и спор · 30-12-2026 05:07
+- residual risks: Нет независимых модельных рецензентов и замеров времени владельца.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ### Task `PAOS-NF-20`
 
 - Task: Проверить адресные Skills
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Качество и коррекция
@@ -866,15 +866,15 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Сопоставлены контроль, общий, узкий и посторонний текст в новых процессах Node.
+- files touched / work locations: apps/local-service/src/execution-recipes/quality-trial.mts, tests/web/neural-flow-skill.fixture.mts, tests/web/neural-flow-quality.test.mts
+- technical value delivered: Отдельные события обнаружения, выбора и применения. Правила общие.
+- product value delivered: Для соседней задачи узкая процедура не загружается.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Дублирование инструкций
-- follow-up: Передать результаты в PAOS-NF-24
+- verification evidence: NF20, равное число байтов добавок, меню и панель · 30-12-2026 05:07
+- residual risks: Сценарий не доказывает активацию Skills в Codex.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ## Этап 5 · Стоимость и масштаб
 

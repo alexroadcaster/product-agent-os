@@ -571,7 +571,7 @@
       "stage": 4,
       "priority": "P1",
       "title": "Ввести независимую проверку результата",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-07",
         "PAOS-NF-09"
@@ -598,14 +598,18 @@
         "Известные дефекты пустого меню и неизвестного ID обнаружены.",
         "Недоступная проверка не равна успеху."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:07",
+      "evidence": "tests/web/neural-flow-quality.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-18",
       "stage": 4,
       "priority": "P1",
       "title": "Ограничить самокоррекцию",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-17"
       ],
@@ -628,14 +632,18 @@
         "Нет нового сигнала или исчерпан лимит — остановка с последним подтверждённым состоянием.",
         "Неудачные попытки входят в цену."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:07",
+      "evidence": "tests/web/neural-flow-quality.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-19",
       "stage": 4,
       "priority": "P1",
       "title": "Испытать независимое ревью",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-17"
       ],
@@ -659,14 +667,18 @@
         "Оспоренная находка остаётся до проверки.",
         "Доказан либо отклонён каждый посеянный дефект."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:07",
+      "evidence": "tests/web/neural-flow-quality.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-20",
       "stage": 4,
       "priority": "P1",
       "title": "Проверить адресные Skills",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAOS-NF-02",
         "PAOS-NF-14"
@@ -689,7 +701,11 @@
         "Похожая задача без навыка не ухудшается.",
         "Обязательные ограничения действуют во всех ветках."
       ],
-      "implementation_at": "pending_execution_timestamp"
+      "implementation_at": "pending_execution_timestamp",
+      "verification_scope": "offline_synthetic",
+      "local_verified_at": "30-12-2026 05:07",
+      "evidence": "tests/web/neural-flow-quality.test.mts",
+      "model_effect": "insufficient_evidence"
     },
     {
       "id": "PAOS-NF-21",
