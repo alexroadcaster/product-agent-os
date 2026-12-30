@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+from product_agent_os.self_learning_memory import make_event, validate_history
 
 
 SELF_LEARNING_STATE_SCHEMA_VERSION = "self_learning_state_v1"
@@ -259,7 +262,26 @@ def validate_self_learning_state(state: Any) -> list[str]:
         value = state.get(field)
         if value is not None and not _can_parse_datetime(value):
             errors.append(f"{field}:invalid_datetime")
+    try:
+        validate_history(state.get("memory_events", []))
+    except ValueError as exc:
+        errors.append(f"memory_events:{exc}")
     return errors
+
+
+def with_memory_event(
+    state: dict[str, Any], context: dict[str, Any], *, kind: str, key: str, now: int,
+    action: str = "propose", **details: Any,
+) -> dict[str, Any]:
+    """Return a new local state proposal. Persistence stays with the existing state owner."""
+    if validate_self_learning_state(state):
+        raise ValueError("invalid_learning_state")
+    if action == "propose" and "disabled" in (state["approval_state"], state["cadence_level"]):
+        raise ValueError("learning_disabled")
+    event = make_event(context, kind=kind, key=key, action=action, now=now, **details)
+    events = [*deepcopy(state.get("memory_events", [])), event]
+    validate_history(events)
+    return {**state, "memory_events": events}
 
 
 def workspace_ref(workspace: str | Path) -> dict[str, Any]:

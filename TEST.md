@@ -1,5 +1,11 @@
 # TEST.md
 
+## PAOS-NF-11–13 — память с источниками
+
+`node --test --test-concurrency=1 tests/web/neural-flow-memory.test.mts tests/web/neural-flow-session.test.mts tests/web/decision-service.test.mts tests/web/decisions.test.mts tests/web/neural-flow-review.test.mts tests/web/app-agent-gateway.test.mts` — 66/66. Первый прогон 64/66, код 1. Два теста читали незавершённые операции. После ожидания completed с явным тайм-аутом обе исходные проверки прошли. `npm.cmd run check:web-m1` — код 0.
+
+`python -B -m unittest tests.product_agent_os.test_neural_flow_learning tests.product_agent_os.test_self_learning_state tests.product_agent_os.test_self_learning_extensions tests.product_agent_os.test_automation_policy tests.product_agent_os.test_batch41_first_run_automation -q` — 96/96 в расширенном прогоне, начатом до добавления резерва отзыва. После изменения лимита — `python -B -m unittest tests.product_agent_os.test_neural_flow_learning tests.product_agent_os.test_self_learning_state tests.product_agent_os.test_self_learning_extensions -q` (43/43) и `node --test --test-concurrency=1 tests/web/neural-flow-memory.test.mts tests/web/neural-flow-session.test.mts tests/web/decision-service.test.mts tests/web/decisions.test.mts` (27/27). Прогоны пересекаются. [Объём проверки и ограничения](docs/planning/neural-flow-integration.md#task-paos-nf-11).
+
 ## PAOS-NF-09–10 — снимок и продолжение
 
 `node --test --test-concurrency=1 tests/web/neural-flow-session.test.mts tests/web/app-agent-gateway.test.mts tests/web/sessions-team.test.mts tests/web/methodology-decisions.test.mts tests/web/neural-flow-review.test.mts tests/web/neural-flow-goal.test.mts` — 60 пройдено, 1 пропущен в песочнице и пройден отдельно. После EPERM на жёсткой ссылке вне песочницы выполнен `node --test --test-name-pattern="source preview rejects hardlinks" tests/web/sessions-team.test.mts` — 1/1. `npm.cmd run check:web-m1` — код 0. [Сценарии и ограничения](docs/planning/neural-flow-integration.md#task-paos-nf-09). Прогон пересекается с проверками 03–08.

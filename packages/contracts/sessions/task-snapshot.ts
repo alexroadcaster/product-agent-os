@@ -1,7 +1,11 @@
 import type {claimTable} from '../artifacts/claim-table.ts';
 import type {MethodologyEvidenceView} from '../methodology-workspace.ts';
 
+export type MemoryMode='notes'|'decisions'|'both';
+type MemoryRef={topic:string;sourceId:string;sourceRevision:number;title:string};
+export type TaskMemory={projectRef:string;mode:MemoryMode;revision:number;notes:MemoryRef[];decisions:(MemoryRef & {status:'accepted'})[]};
 export type SnapshotSelection=Readonly<{
+  memory?:MemoryMode;
   taskId:string;
   profileId:string;
   decisionIds?:readonly string[];
@@ -12,7 +16,8 @@ export type TaskSnapshot={
   projectId:string;taskId:string;taskRevision:number|null;taskSpecRevision:string|null;
   sourceRevision:string|null;authorityEpoch:number|null;
   byteLimit:number;coverage:'observed'|'partial';
-  gaps:('scope_changed'|'missing_source'|'excluded_source'|'decision_unavailable'|'bounded_history'|'byte_limit'|'goal_missing')[];
+  gaps:('scope_changed'|'missing_source'|'excluded_source'|'decision_unavailable'|'bounded_history'|'byte_limit'|'goal_missing'|'memory_unavailable')[];
+  memory?:TaskMemory;
   goal:string|null;exceptions:string[];
   decisions:{id:string;revision:number;response:'accept'|'return'|'answer'}[];
   checks:ReturnType<typeof claimTable>;

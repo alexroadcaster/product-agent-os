@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Исследование](../ai/neural-flow.md) · [Сценарии сообщества](../insights/neural-flow.md) · [Задачи и связи](neural-flow-integration.json) · [Каталог](index.md)
 
-Этап 0 реализован локально на синтетических данных. Восемь задач (03–10) в работе, ещё 15 запланированы. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
+Этап 0 реализован локально на синтетических данных. Одиннадцать задач (03–13) в работе, ещё 12 запланированы. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
 
 **Самая дешёвая проверка.** После 01–02 дать человеку и агенту одну синтетическую задачу о выборе между скоростью старта и доступностью карты. Сравнить обычную постановку и явную цель (03). На новой копии изменить решение и проверить продолжение (09–10). Параллельно проверить смысл открытого вопроса (04–05). Если все варианты одинаково восстанавливают состояние и дают объяснимое решение, отложить усложнение до появления воспроизводимого сбоя. Пилот проверяет стенд и направление, его недостаточно для вывода о пользе.
 
@@ -462,10 +462,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 - residual risks: Не проверены автоматическое восстановление, действия вне связанных проверок и реальные модели.
 - follow-up: После допуска сравнить варианты по протоколу M.
 
+**Локальная проверка памяти, NF-11–13.** В исходной концепции схемы оставались открытыми. Ниже описаны выбранные локальные интерфейсы. Вызовов модели, автоматического включения, изменения инструкций, активации интерфейса и записи в глобальную память не было. База NF-01–10 — eb64562b. Пути модулей Python ниже указаны от plugins/product-agent-os/scripts/product_agent_os/.
+
+1. Внутренний сервис Decisions принимает recordMemory(projectId, scope, expectedRevision, change). Область задают taskId, taskRevision и authorityEpoch. Для заметки используется заголовок комментария задачи, для решения — актуальное принятое продуктовое решение. Передать kind, topic, sourceId, sourceRevision и при необходимости expiresAt в миллисекундах Unix. Для отзыва передать kind, topic и withdraw=true. Закрытая запись SQLite хранит ссылки в области версии задачи и полномочий. Истории заметки и решения по одной теме разделены. При конфликте версий перечитать историю. Сначала выбирается последняя запись, затем проверяются срок и актуальность. Из лимита 256 событий резервируется по одному месту для отзыва каждой активной ссылки. При исчерпании ёмкости новые предложения отклоняются без очистки.
+
+2. Для контроля опустить memory в taskSnapshot. На одинаковом снимке сравнивать notes, decisions и both. Возвращаются ссылки и короткие заголовки. Удаление или изменение источника оставляет пробел. Отзыв ссылки сохраняет исходное решение. Заметка о совместимости не даёт одобрения владельца.
+
+3. learningInput(snapshot, actorId) готовит набор непрозрачных ссылок из проверенного снимка. Идентификатор пользователя задаёт доверенный вызывающий код. Хеши позволяют связать наблюдения и остаются локальными. В Python функция with_memory_event готовит копию состояния. Для предложения нужны проверенные формулировка, причина, условие и срок. Для гипотез и уроков указать подтверждающие ссылки. Для гипотез отдельно перечислить контрпримеры. Каждый источник получает явную оценку. Новое наблюдение требует пересмотра. build_memory_review отдельно выбирает insight, lesson или style. Обычная сводка обратной связи осталась без изменений.
+
+4. Время событий задаётся в миллисекундах Unix. Предложение, отклонение и отзыв сохраняются раздельно. Для следующего сеанса владелец состояния должен явно сохранить возвращённую копию. Проверка повторного чтения использует изолированный файл. История ограничена 256 событиями, включая резерв для отзыва каждой действующей записи. Для урока должны совпасть проект, пользователь, задача и ограничения. Перенос между задачами отложен. Стиль ограничен пользователем и проектом. Автоматического применения нет. Для отката убрать выбор памяти и пропустить формирование карточек. Источники и история сохраняются.
+
 ### Task `PAOS-NF-11`
 
 - Task: Разделить NOTE и решение владельца
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Состояние и память
@@ -492,20 +502,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Добавлен журнал ссылок на факты и решения для версии задачи. Включение по выбору в снимке.
+- files touched / work locations: apps/local-service/src/decisions/{service,task-memory}.mts, apps/local-service/src/sessions/{service,task-snapshot}.mts, packages/contracts/sessions/task-snapshot.ts, tests/web/neural-flow-memory.test.mts
+- technical value delivered: Принятое решение проверяется по текущей записи. История замен отделена от выдачи.
+- product value delivered: После удаления принятого v2 осталась заметка о совместимости. Черновик v3 не получил полномочий.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Подмена полномочий
-- follow-up: Передать результаты в PAOS-NF-12, PAOS-NF-13, PAOS-NF-14
+- verification evidence: NF11, SQLite. Проверены выключенный режим, конкуренция, замена, удаление, срок, отзыв и изоляция. · 30-12-2026 04:33
+- residual risks: Проверка ссылки не доказывает содержание заметки. Нет автоматической подачи модели.
+- follow-up: Сравнить контроль и вмешательство на разрешённых моделях по протоколу M.
 
 ### Task `PAOS-NF-12`
 
 - Task: Проверить INSIGHT как гипотезу
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Состояние и память
@@ -532,20 +542,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Связаны локальный снимок и проверка гипотез в Python. Источники классифицируются явно.
+- files touched / work locations: apps/local-service/src/project-analysis/learning-input.mts, self_learning_memory.py, self_learning_candidates.py, tests/web/neural-flow-learning.fixture.mts, tests/product_agent_os/test_neural_flow_learning.py
+- technical value delivered: Повторы одного источника считаются один раз. Новый источник требует пересмотра. Противоречие показывается в карточке.
+- product value delivered: Гипотезу можно отклонить без изменения рабочих правил.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Ложное обобщение
-- follow-up: Передать результаты в PAOS-NF-24
+- verification evidence: NF12, сквозная синтетическая проверка SQLite → снимок → Python. Отзыв основания убрал карточку. · 30-12-2026 04:33
+- residual risks: Независимость разных первоисточников и смысл конфликта оценивает рецензент.
+- follow-up: Сравнить контроль и вмешательство на разрешённых моделях по протоколу M.
 
 ### Task `PAOS-NF-13`
 
 - Task: Проверить LESSON и персонализацию
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · Состояние и память
@@ -572,15 +582,15 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Добавлены отдельные режимы урока и личного стиля. Для отзыва создаётся новая версия состояния.
+- files touched / work locations: self_learning_state.py, self_learning_memory.py, self_learning_candidates.py, tests/product_agent_os/test_neural_flow_learning.py
+- technical value delivered: Для урока сверяются проект, пользователь, задача, ограничения и источники. Стиль ограничен пользователем и проектом.
+- product value delivered: Есть условие, объяснение, срок и отзыв. Тёзки из разных задач не затирают друг друга.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Чужое предпочтение стало правилом
-- follow-up: Передать результаты в PAOS-NF-24
+- verification evidence: NF13, повторное чтение тестового файла после отзыва, смена пользователя, проекта, ограничений и срока. · 30-12-2026 04:33
+- residual risks: Сохранение нового состояния остаётся явным. Реальное снижение повторных ошибок не измерено.
+- follow-up: Сравнить контроль и вмешательство на разрешённых моделях по протоколу M.
 
 ## Этап 3 · Контекст и инструменты
 

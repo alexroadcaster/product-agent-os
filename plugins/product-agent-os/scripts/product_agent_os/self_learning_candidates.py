@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 from typing import Any
 
+from product_agent_os.self_learning_memory import review_cards
+from product_agent_os.self_learning_state import validate_self_learning_state
+
 
 SELF_LEARNING_CANDIDATE_PACKET_SCHEMA_VERSION = "self_learning_candidate_packet_v1"
 SELF_LEARNING_FORBIDDEN_ACTION_REPORT_SCHEMA_VERSION = "self_learning_forbidden_action_report_v1"
@@ -50,6 +53,22 @@ _FORBIDDEN_ACTION_ALIASES = {
     "hidden_telemetry": {"hidden_telemetry", "scrape_hidden_logs", "codex_app_hidden_logs"},
 }
 _EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE)
+
+
+def build_memory_review(
+    state: dict[str, Any], context: dict[str, Any], *, kind: str, now: int,
+) -> dict[str, Any]:
+    """Preview exactly one memory mechanism without changing normal candidate generation."""
+    if validate_self_learning_state(state):
+        raise ValueError("invalid_learning_state")
+    disabled = "disabled" in (state["cadence_level"], state["approval_state"])
+    cards = [] if disabled else review_cards(state.get("memory_events", []), context, kind, now)
+    return {
+        "schema_version": "paos_memory_review_v1", "kind": kind, "cards": cards,
+        "status": "disabled" if disabled else "review_only",
+        "candidate_policy": "candidate_only", "apply_policy": "cannot_apply", "auto_apply": "disabled",
+        "provider_calls": "not_performed", "external_write_action": "none",
+    }
 
 
 def build_self_learning_candidate_packet(

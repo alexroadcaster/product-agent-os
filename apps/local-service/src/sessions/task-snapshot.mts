@@ -6,6 +6,7 @@ import {decodeTaskProfile} from '../../../../packages/contracts/issues/task-prof
 import {currentMethodologyScope,readMethodologyEvidence} from '../project-analysis/methodology-evidence.mts';
 import {safeVisibleValue} from '../redaction/persisted.mts';
 import {TASK_CONTEXT_BYTES} from '../runtime/task-goal.mts';
+import {readTaskMemory} from '../decisions/task-memory.mts';
 
 function fail(code:string):never {throw Object.assign(new Error(code),{code});}
 const size=(value:unknown)=>Buffer.byteLength(JSON.stringify(value));
@@ -29,7 +30,7 @@ async function decisionRefs(store:LocalStore,ids:readonly string[],scope:Awaited
 }
 
 /** Optimistic local read. Never cache the block or use it in place of the execution preflight. */
-export async function readTaskSnapshot(store:LocalStore,projectId:string,selection:SnapshotSelection):Promise<TaskSnapshot>{
+export async function readTaskSnapshot(store:LocalStore,projectId:string,selection:SnapshotSelection,now=Date.now):Promise<TaskSnapshot>{
   const {taskId,profileId,byteLimit=TASK_CONTEXT_BYTES,decisionIds=[]}=selection;
   if(!Number.isSafeInteger(byteLimit)||byteLimit<512||byteLimit>TASK_CONTEXT_BYTES||
       !profileId.trim()||!taskId.trim()||!projectId.trim()||decisionIds.length>32||
@@ -50,6 +51,7 @@ export async function readTaskSnapshot(store:LocalStore,projectId:string,selecti
     const scope=await currentMethodologyScope(store,projectId,taskId);
     const {task,project,sourceRevision,taskSpecRevision,sourceStates}=scope;
     const decisions=await decisionRefs(store,ids,scope);
+    const recalled=selection.memory===undefined?null:await readTaskMemory(store,scope,selection.memory,now);
     const end=await store.projectFreshness(projectId);
     const finalProject=await store.project(projectId);
     if(finalProject?.id!==projectId || initialProject.authorityEpoch!==project.authorityEpoch ||
@@ -61,6 +63,7 @@ export async function readTaskSnapshot(store:LocalStore,projectId:string,selecti
     const profile=decodeTaskProfile(task.data);
     if(profile.projectId!==projectId||profile.id!==taskId)fail('TASK_NOT_FOUND');
     const gaps:TaskSnapshot['gaps']=[];
+    if(recalled?.unavailable)gaps.push('memory_unavailable');
     const goal=profile.productValue.trim() || null;
     if(!goal)gaps.push('goal_missing');
     if(sourceStates.includes('missing'))gaps.push('missing_source');
@@ -68,7 +71,7 @@ export async function readTaskSnapshot(store:LocalStore,projectId:string,selecti
     if(ids.length!==decisions.length)gaps.push('decision_unavailable');
     if(evidence.coverage==='bounded_history')gaps.push('bounded_history');
     const snapshot:TaskSnapshot=safeVisibleValue({
-      ...empty,goal,exceptions:[...profile.risks],decisions,taskRevision:task.revision,
+      ...empty,...(recalled?{memory:recalled.memory}:{}),goal,exceptions:[...profile.risks],decisions,taskRevision:task.revision,
       taskSpecRevision,sourceRevision,authorityEpoch:project.authorityEpoch,
       checks:claimTable(evidence),recovery:evidence.recovery,gaps,coverage:gaps.length?'partial':'observed',
     });

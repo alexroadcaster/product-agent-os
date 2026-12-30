@@ -3,6 +3,7 @@ import type {LocalStore,StoredEntity,StoreWrite} from '../storage/local-store.mt
 import {recipeScopeHash} from '../execution-recipes/contract.mts';
 import {safeVisibleValue,safePersistedText} from '../redaction/persisted.mts';
 import {autonomyService} from '../autonomy-policy/service.mts';
+import {taskMemoryCommands} from './task-memory.mts';
 import type {DecisionView,DecisionKind,DecisionResponse,DecisionsPage} from '../../../../packages/contracts/decisions/decision.ts';
 type Runtime={snapshot(input:Record<string,unknown>):Promise<unknown>;dispatch(action:string,input:Record<string,unknown>):Promise<unknown>};
 type RequestIdentity={route:string;bindingId:string;runId:string;generation:string;requestId:string|number};
@@ -102,6 +103,7 @@ export function createDecisions(options:{store:LocalStore;runtime?:Runtime;route
   await save(p,d,saved,[{expectedRevision:oldReceipt.revision,entity:{id:key,kind:'settings',data:{category:'decision_receipt',digest,phase:'committed',result}}}],`decision-commit:${input.idempotencyKey}`);return result;
  }
  return {
+  ...taskMemoryCommands(store,now),
   initialized:async()=>{await ready;},list:(p:string,q?:URLSearchParams)=>serial(()=>list(p,q)),get:(p:string,id:string)=>serial(async()=>{await sync(p);return view(await read(p,id));}),
   observe:(p:string,s:string,state:unknown)=>serial(()=>observe(p,s,state)),
   respond:(p:string,id:string,actor:string,input:Record<string,any>)=>serial(()=>respond(p,id,actor,input)),

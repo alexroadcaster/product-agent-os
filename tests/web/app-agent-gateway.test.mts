@@ -139,6 +139,17 @@ test('failed new execution binding persistence closes only its newly created bro
  await f.gateway.close();assert.equal(closes.get(rejectedId),1);assert.equal(closes.get(valid.bindingId),1);
 });
 
+async function awaitCompletedOperation(f:Awaited<ReturnType<typeof setup>>,runId:string,operationId:string){
+ const deadline=performance.now()+10_000;
+ while(true){
+  const {state}=await f.gateway.agent('operation',{...f.auth,runId,operationId});
+  if(state==='completed')return;
+  if(['recovery_required','cancelled','failed','declined'].includes(state)||performance.now()>=deadline)
+   assert.fail(`Expected ${operationId} to complete, last broker state was ${state}`);
+  await new Promise(resolve=>setTimeout(resolve,25));
+ }
+}
+
 test('observed task file operations are projected atomically with the command receipt without automatic Done',async(t)=>{
  let root='';const f=await setup(t,{executorFactory:brokerFactory(async()=>{await writeFile(join(root,'added.txt'),'new');await writeFile(join(root,'changed.txt'),'after');await rm(join(root,'removed.txt'));return {exitCode:0,stdout:'done',stderr:''};})});root=f.root;
  await writeFile(join(root,'changed.txt'),'before');await writeFile(join(root,'removed.txt'),'before');
@@ -149,7 +160,7 @@ test('observed task file operations are projected atomically with the command re
  const writes:any[]=[];const write=f.store.write;f.store.write=async(command)=>{writes.push(command);return write(command);};
  await f.gateway.agent('command',{...f.auth,runId:run.id,operationId:'files',argv:['synthetic','update-files']});
  await f.gateway.runtime.dispatch('approve',{projectId:'p',sessionId:'s',bindingId:binding.bindingId,runId:run.id,requestId:'files',generation:'generation',decision:'accept'});
- for(let i=0;i<100;i++){if((await f.gateway.agent('operation',{...f.auth,runId:run.id,operationId:'files'})).state==='completed')break;await new Promise(resolve=>setTimeout(resolve,5));}
+ await awaitCompletedOperation(f,run.id,'files');
  const task=(await f.store.get('p',runtimeTaskId))!;assert.deepEqual((task.data.files as any[]).map(file=>file.actualOperation),['create','modify','delete']);assert.equal(task.data.status,'in_progress');
  assert.ok(writes.some(command=>command.changes.some((change:any)=>change.entity.id===run.id&&change.entity.data.appAgentRun.operations?.some((op:any)=>op.operationId==='files'&&op.state==='completed'))
   &&command.changes.some((change:any)=>change.entity.id===runtimeTaskId&&change.entity.data.files.every((file:any)=>file.actualOperation!==null))));f.store.write=write;
@@ -207,10 +218,7 @@ test('criterion evidence uses a settled broker receipt on matching source bytes 
  await f.gateway.agent('command',{...f.auth,runId:run.id,operationId:'check-criterion',argv:['tool','check'],criterionId:'AC-1'});
  await f.gateway.runtime.dispatch('approve',{projectId:'p',sessionId:'s',bindingId:b.bindingId,runId:run.id,
   requestId:'check-criterion',generation:'generation',decision:'accept'});
- for(let i=0;i<30;i++){
-  if((await f.gateway.agent('operation',{...f.auth,runId:run.id,operationId:'check-criterion'})).state==='completed')break;
-  await new Promise(resolve=>setTimeout(resolve,10));
- }
+ await awaitCompletedOperation(f,run.id,'check-criterion');
  const report=await readMethodologyEvidence(f.store,'p',runtimeTaskId);
  assert.deepEqual(report.criteria.map(row=>row.technical),['passed','missing']);
  assert.equal(report.criteria[0].receipt?.route,'native_command_broker');

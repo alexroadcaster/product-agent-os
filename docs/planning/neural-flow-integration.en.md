@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Research](../ai/neural-flow.en.md) · [Community cases](../insights/neural-flow.en.md) · [Tasks and dependencies](neural-flow-integration.en.json) · [Catalog](index.en.md)
 
-Stage 0 is implemented locally with synthetic inputs. Eight tasks (03–10) are in progress and 15 are planned. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
+Stage 0 is implemented locally with synthetic inputs. Eleven tasks (03–13) are in progress and 12 are planned. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
 
 **Cheapest test.** After 01–02, use one synthetic startup-speed versus map-availability decision with a person and an agent. Compare current framing with explicit intent (03). On a fresh copy change the decision and test resumption (09–10). Separately assess the open question (04–05). If all variants recover state and support explanation equally well, defer complexity until a reproducible failure. This pilot checks the setup and direction only.
 
@@ -462,10 +462,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 - residual risks: No automatic recovery, side effects outside linked checks or real model trials covered.
 - follow-up: Compare the assigned variants using protocol M after approval.
 
+**Local memory experiment, NF-11–13.** The original design left the schemas open. The following interfaces are local implementation choices. No model calls, automatic enrollment, instruction promotion, UI activation or global memory writes. The first ten tasks are present at eb64562b. Python module paths below are relative to plugins/product-agent-os/scripts/product_agent_os/.
+
+1. The internal Decisions service accepts recordMemory(projectId, scope, expectedRevision, change). Scope pins taskId, taskRevision and authorityEpoch. Use a task comment title for a note or a currently accepted product decision for an owner reference. The change includes kind, topic, sourceId, sourceRevision and optional expiresAt in epoch milliseconds. For withdrawal provide kind, topic and withdraw=true. The private SQLite settings record retains references by task specification and authority. A topic has independent note and decision histories. A revision conflict requires rereading. The latest entry wins before expiry and validity checks. The 256-event journal reserves a withdrawal slot for each active reference and refuses excess proposals without pruning.
+
+2. For the unchanged control omit memory on taskSnapshot. Compare notes, decisions and both on an otherwise identical snapshot. Only the chosen references and short titles are returned. A missing or edited source leaves a gap. Removing a link does not remove the source decision. A note on compatibility cannot grant owner approval.
+
+3. learningInput(snapshot, actorId) converts an observed snapshot into opaque references for manual review. The trusted caller supplies the actor. Hashes are linkable and must remain local. In Python, with_memory_event prepares a state copy. The caller supplies reviewed short summaries, reason, condition and expiry. Insights and lessons require supporting IDs. Insights also list counterexamples. Every observed source needs a label. A new source forces reassessment. build_memory_review selects insight, lesson or style in isolation. The feedback summary used by the existing learning loop remains unchanged.
+
+4. Review timestamps use epoch milliseconds. Events are proposals, rejections or withdrawals. An explicit state owner must persist the returned copy before another session can see a revocation. The replay test uses an isolated file. History is bounded to 256 events including a withdrawal slot per active entry. Lessons require matching project, user, task and constraints. Cross-task transfer is deferred. Style is scoped only to the same actor and project. Nothing applies automatically. For rollback omit the memory selection and bypass review, retaining source records and history.
+
 ### Task `PAOS-NF-11`
 
 - Task: Separate NOTE from owner decisions
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · State and memory
@@ -492,20 +502,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Added a journal of scoped fact and decision references, selectable on the snapshot.
+- files touched / work locations: apps/local-service/src/decisions/{service,task-memory}.mts, apps/local-service/src/sessions/{service,task-snapshot}.mts, packages/contracts/sessions/task-snapshot.ts, tests/web/neural-flow-memory.test.mts
+- technical value delivered: The current decision record is checked again. Superseded entries remain in history.
+- product value delivered: Removing accepted v2 left a compatibility note. Draft v3 gained no authority.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: False authority
-- follow-up: Hand off findings to PAOS-NF-12, PAOS-NF-13, PAOS-NF-14
+- verification evidence: NF11, SQLite. Off, concurrent writes, replacement, deletion, expiry, withdrawal and isolation. · 30-12-2026 04:33
+- residual risks: Valid references do not establish note accuracy. No automatic model delivery.
+- follow-up: Compare the control and treatment on approved models under protocol M.
 
 ### Task `PAOS-NF-12`
 
 - Task: Test INSIGHT as a hypothesis
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · State and memory
@@ -532,20 +542,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Connected a local snapshot to Python hypothesis review with explicit evidence labels.
+- files touched / work locations: apps/local-service/src/project-analysis/learning-input.mts, self_learning_memory.py, self_learning_candidates.py, tests/web/neural-flow-learning.fixture.mts, tests/product_agent_os/test_neural_flow_learning.py
+- technical value delivered: Repeated references count once. New evidence forces review. A contradiction appears on the card.
+- product value delivered: Rejecting a hypothesis leaves operating rules unchanged.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: False generalization
-- follow-up: Hand off findings to PAOS-NF-24
+- verification evidence: NF12, synthetic SQLite to snapshot to Python. Withdrawal of the supporting source removed the card. · 30-12-2026 04:33
+- residual risks: Reviewers determine semantic conflict and whether distinct records are actually independent.
+- follow-up: Compare the control and treatment on approved models under protocol M.
 
 ### Task `PAOS-NF-13`
 
 - Task: Test LESSON and personalization
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P0 · State and memory
@@ -572,15 +582,15 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Implemented separate lesson and personal style modes with state proposals for revocation.
+- files touched / work locations: self_learning_state.py, self_learning_memory.py, self_learning_candidates.py, tests/product_agent_os/test_neural_flow_learning.py
+- technical value delivered: Lessons check project, actor, task, constraints and sources. Style is scoped to the actor and project.
+- product value delivered: Cards show conditions, rationale and expiry. Identically named lessons on other tasks stay separate.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Preference becomes global rule
-- follow-up: Hand off findings to PAOS-NF-24
+- verification evidence: NF13, synthetic file reload after revocation, actor, project, constraint and expiry checks. · 30-12-2026 04:33
+- residual risks: Persistence is explicit. Reduction in recurring errors remains unmeasured.
+- follow-up: Compare the control and treatment on approved models under protocol M.
 
 ## Stage 3 · Context and tools
 
