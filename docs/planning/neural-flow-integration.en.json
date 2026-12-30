@@ -1,0 +1,796 @@
+{
+  "schema_version": "neural_flow_task_group_v1",
+  "task_matrix_schema": "task_matrix_plan_v1",
+  "source_plan": "docs/planning/neural-flow-integration.md",
+  "timezone": "Europe/Moscow",
+  "created_at": "2026-12-30",
+  "status": "planned",
+  "execution_authority": "documentation_only",
+  "tasks": [
+    {
+      "id": "PAOS-NF-01",
+      "stage": 0,
+      "priority": "P0",
+      "title": "Зафиксировать контроль и правила решения",
+      "status": "planned",
+      "depends_on": [],
+      "owner": "tester",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "M",
+      "source": "PMETH-24",
+      "path": "artifacts/research, EVALS.md",
+      "risk": "Невоспроизводимый выигрыш",
+      "compare": "Зафиксировать модели, фактический маршрут, усилие, нативную память, инструменты и смету.",
+      "metric": "Повторяемость, цена базовой попытки",
+      "output": "Манифест, предел расходов, стоп-условия",
+      "blocks": [
+        "PAOS-NF-02"
+      ],
+      "acceptance_criteria": [
+        "Повторить один сценарий без вмешательства в обеих ветках.",
+        "Внешняя ошибка стенда исключает пару с указанием причины.",
+        "Если B сама не доставила пакет при исправном стенде и успешной A, засчитать отказ B."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-02",
+      "stage": 0,
+      "priority": "P0",
+      "title": "Собрать независимые сценарии",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-01"
+      ],
+      "owner": "tester",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "L",
+      "source": "PMETH-24",
+      "path": "tests/web, tests/product_agent_os",
+      "risk": "Утечка ответа в подсказку",
+      "compare": "Разделить связанные задачи по репозиторию между разработкой и отложенной проверкой.",
+      "metric": "Ложный зачёт, пропуск дефекта",
+      "output": "Корпус, эталоны и негативные контроли",
+      "blocks": [
+        "PAOS-NF-03",
+        "PAOS-NF-04",
+        "PAOS-NF-09",
+        "PAOS-NF-20"
+      ],
+      "acceptance_criteria": [
+        "Эталон проходит, намеренно испорченный пример проваливается по ожидаемой причине.",
+        "Вход не содержит скрытого ответа.",
+        "Включить неизменённый проект и изменённую копию."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-03",
+      "stage": 1,
+      "priority": "P0",
+      "title": "Передать цель в обычный запуск",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-02"
+      ],
+      "owner": "builder",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "M",
+      "source": "NF-P2B-002",
+      "path": "packages/contracts/tasks, runtime/app-agent-gateway.mts, runtime/live-gateway.mts",
+      "risk": "Потеря смысла",
+      "compare": "Текущий taskContext против добавления только productValue, затем отдельно technicalValue.",
+      "metric": "Соблюдение цели, размер входа",
+      "output": "Контракт и проверка доставки",
+      "blocks": [
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "На ускорении старта сохранён доступ к карте.",
+        "Пустое поле не создаёт цель.",
+        "Проследить доставку в App, отдельно BYOK и recipe без повторной вставки."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-04",
+      "stage": 1,
+      "priority": "P0",
+      "title": "Логика. Уточнить границы задачи",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-02"
+      ],
+      "owner": "product-manager",
+      "review": "reviewer",
+      "skill": "requirements-author",
+      "complexity": "M",
+      "source": "Core v2 L7–11",
+      "path": "packages/contracts/issues, apps/web/src/features/tasks",
+      "risk": "Ложное требование",
+      "compare": "Тот же запрос с явным различием факта, трактовки и принятого требования против исходного ответа.",
+      "metric": "Ошибки области, лишние вопросы",
+      "output": "Рубрика границ и пара ответов",
+      "blocks": [
+        "PAOS-NF-05",
+        "PAOS-NF-06",
+        "PAOS-NF-07",
+        "PAOS-NF-08"
+      ],
+      "acceptance_criteria": [
+        "Неоднозначный запрос сохраняет неопределённость.",
+        "Ясная правка выполняется без интервью.",
+        "Вставленный документ не расширяет полномочия."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-05",
+      "stage": 1,
+      "priority": "P0",
+      "title": "Философия. Проверить смысл выбора",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-04"
+      ],
+      "owner": "product-manager",
+      "review": "reviewer",
+      "skill": "requirements-author",
+      "complexity": "M",
+      "source": "Core v2 L9",
+      "path": "apps/web/src/features/decisions, decisions/service.mts",
+      "risk": "Навязанный выбор",
+      "compare": "Сравнить прямую рекомендацию с одним проверяемым предположением о пользователе и открытым вопросом о последствиях. Отдельный контроль оставляет то же предположение без вопроса.",
+      "metric": "Обнаруженные ограничения, согласие с ошибкой, время человека",
+      "output": "Обезличенное решение и контрпример",
+      "blocks": [
+        "PAOS-NF-08"
+      ],
+      "acceptance_criteria": [
+        "Пользователь может отклонить все варианты.",
+        "Свободный ответ меняет решение.",
+        "Необратимый выбор остаётся у владельца.",
+        "На простой задаче нет задерживающего вопроса."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-06",
+      "stage": 1,
+      "priority": "P0",
+      "title": "Стратегия. Сравнить способы выполнения",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-04"
+      ],
+      "owner": "builder",
+      "review": "architect",
+      "skill": "implementation-planner",
+      "complexity": "M",
+      "source": "Core v2 L10",
+      "path": "workflows, execution-recipes",
+      "risk": "Избыточный план",
+      "compare": "Одинаковые данные с прямым выполнением и с коротким планом, альтернативой и условием пересмотра.",
+      "metric": "Успех, перепланирование, лишние действия",
+      "output": "План и след изменений",
+      "blocks": [
+        "PAOS-NF-08",
+        "PAOS-NF-21"
+      ],
+      "acceptance_criteria": [
+        "При изменении API меняется только затронутый шаг.",
+        "Сохранены правки коллеги.",
+        "У простой задачи есть путь без плана.",
+        "Добавить ошибочный план как отрицательный контроль."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-07",
+      "stage": 1,
+      "priority": "P0",
+      "title": "Синтез. Связать выводы с фактами",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-04"
+      ],
+      "owner": "tester",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "M",
+      "source": "Core v2 L11",
+      "path": "artifacts, project-analysis/methodology-evidence.mts",
+      "risk": "Ложное завершение",
+      "compare": "Одинаковые выполненные действия с обычным отчётом и с привязкой утверждений к требованию и доказательству.",
+      "metric": "Неподкреплённые утверждения и время проверки",
+      "output": "Таблица утверждений и свидетельств",
+      "blocks": [
+        "PAOS-NF-08",
+        "PAOS-NF-17"
+      ],
+      "acceptance_criteria": [
+        "Зелёный модульный тест при пустом меню не подтверждает UI.",
+        "Непроверенное остаётся открытым.",
+        "Короткий ответ позволяет воспроизвести проверку."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-08",
+      "stage": 1,
+      "priority": "P0",
+      "title": "Проверить четыре фазы и перенос навыка",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-04",
+        "PAOS-NF-05",
+        "PAOS-NF-06",
+        "PAOS-NF-07"
+      ],
+      "owner": "product-manager",
+      "review": "reviewer",
+      "skill": "requirements-author",
+      "complexity": "L",
+      "source": "issues.md L56–60",
+      "path": "apps/web/src/features/tasks, docs/testing",
+      "risk": "Красивый ответ маскирует непонимание",
+      "compare": "Сравнить обычный диалог, исходный подход, адаптивный вариант и удаление по одной фазе. Данные идентичны.",
+      "metric": "Перенос, неверная уверенность, время",
+      "output": "Два отдельных вывода по модели и человеку",
+      "blocks": [
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Оценить самостоятельное объяснение и новый случай без AI по протоколу H.",
+        "Отдельно измерить качество решения модели.",
+        "Нужны согласие и независимая оценка."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-09",
+      "stage": 2,
+      "priority": "P0",
+      "title": "Собрать снимок задачи",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-02"
+      ],
+      "owner": "builder",
+      "review": "architect",
+      "skill": "implementation-planner",
+      "complexity": "L",
+      "source": "NF-P2B-002",
+      "path": "packages/contracts, project-analysis, sessions/service.mts",
+      "risk": "Недостоверный снимок",
+      "compare": "Сравнить карточку, историю и вычисленный session-context-block с одинаковыми первоисточниками.",
+      "metric": "Точность состояния, ложная актуальность, байты",
+      "output": "Версионированная схема, примеры и негативы",
+      "blocks": [
+        "PAOS-NF-10",
+        "PAOS-NF-11",
+        "PAOS-NF-14",
+        "PAOS-NF-15",
+        "PAOS-NF-16",
+        "PAOS-NF-17",
+        "PAOS-NF-21"
+      ],
+      "acceptance_criteria": [
+        "Смена версии источника делает старую проверку stale.",
+        "Несогласованное чтение возвращает partial и повторно проверяет версию.",
+        "Удалённый источник виден как пробел.",
+        "Чужой проект исключён."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-10",
+      "stage": 2,
+      "priority": "P0",
+      "title": "Продолжить работу после паузы",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-09"
+      ],
+      "owner": "builder",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "L",
+      "source": "NF-P2B-006",
+      "path": "runtime, sessions, packages/contracts/sessions",
+      "risk": "Повтор действия",
+      "compare": "Разнести сжатие, новую сессию, смену модели и повтор после обрыва. Сравнить карточку, текстовый план и снимок.",
+      "metric": "Верный первый шаг, повторы, время восстановления",
+      "output": "Протокол передачи и журнал продолжений",
+      "blocks": [
+        "PAOS-NF-22",
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Побочный вопрос не вытесняет основную цель.",
+        "Подтверждённое действие не повторяется.",
+        "Неизвестный исход требует сверки.",
+        "Незавершённое обязательство и исключение сохранены."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-11",
+      "stage": 2,
+      "priority": "P0",
+      "title": "Разделить NOTE и решение владельца",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-09"
+      ],
+      "owner": "builder",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "M",
+      "source": "NF-P2B-001/003",
+      "path": "storage, decisions/service.mts",
+      "risk": "Подмена полномочий",
+      "compare": "При том же снимке добавить факты с источниками, отдельно решения со статусом и областью.",
+      "metric": "Ошибки версии, чужие данные, подтверждение без основания",
+      "output": "Правила замены, срока и отзыва",
+      "blocks": [
+        "PAOS-NF-12",
+        "PAOS-NF-13",
+        "PAOS-NF-14"
+      ],
+      "acceptance_criteria": [
+        "Принятый v2 имеет приоритет над проектом v3.",
+        "После удаления v2 тест подтверждает лишь совместимость.",
+        "Замена факта исключает дубликаты из выдачи и сохраняет историю."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-12",
+      "stage": 2,
+      "priority": "P0",
+      "title": "Проверить INSIGHT как гипотезу",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-11"
+      ],
+      "owner": "learning-loop-engineer",
+      "review": "reviewer",
+      "skill": "learning-loop-maintainer",
+      "complexity": "M",
+      "source": "NF-P2B-001/003",
+      "path": "self_learning_candidates.py, project-analysis",
+      "risk": "Ложное обобщение",
+      "compare": "Сравнить отсутствие гипотезы, применимую гипотезу и правдоподобный контрпример.",
+      "metric": "Точность применимости, вред переноса",
+      "output": "Карточка гипотезы и контрсвидетельство",
+      "blocks": [
+        "PAOS-NF-24"
+      ],
+      "acceptance_criteria": [
+        "Противоречащий источник виден до применения.",
+        "Повтор одного наблюдения не становится независимым подтверждением.",
+        "Отклонённый вывод не меняет правила."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-13",
+      "stage": 2,
+      "priority": "P0",
+      "title": "Проверить LESSON и персонализацию",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-11"
+      ],
+      "owner": "learning-loop-engineer",
+      "review": "reviewer",
+      "skill": "learning-loop-maintainer",
+      "complexity": "L",
+      "source": "NF-P2B-001/003",
+      "path": "self_learning_state.py, self_learning_candidates.py",
+      "risk": "Чужое предпочтение стало правилом",
+      "compare": "Сопоставить отсутствие урока, адресный урок и нерелевантный урок. Предпочтение стиля испытать отдельной парой.",
+      "metric": "Повтор ошибки, испорченные решения, отмены",
+      "output": "Проверяемый урок, область и отзыв",
+      "blocks": [
+        "PAOS-NF-24"
+      ],
+      "acceptance_criteria": [
+        "Условия применения и причина доступны.",
+        "Отзыв действует в следующей сессии.",
+        "Личный стиль не переходит другому человеку.",
+        "На похожей задаче с другим ограничением опыт не мешает."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-14",
+      "stage": 3,
+      "priority": "P1",
+      "title": "Сравнить поиск, граф и длинный контекст",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-09",
+        "PAOS-NF-11"
+      ],
+      "owner": "graph-cockpit-engineer",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "L",
+      "source": "NF-P2B-006",
+      "path": "storage/search-queries.mts, code-index, project_graph_hybrid_retrieval.py",
+      "risk": "Дорогая нерелевантная выдача",
+      "compare": "Один корпус. Прямые ссылки, FTS для сущностей, поиск файлов, граф, длинный контекст и заранее известный релевантный фрагмент как верхний ориентир.",
+      "metric": "Полнота при фиксированном бюджете, подтверждённые ссылки, успех",
+      "output": "Сравнение поиска и решение о векторах",
+      "blocks": [
+        "PAOS-NF-16",
+        "PAOS-NF-20"
+      ],
+      "acceptance_criteria": [
+        "Проверить локальный факт и связь нескольких модулей.",
+        "Видны пропуски, конфликт и ревизия.",
+        "Устаревший граф не перебивает исходник.",
+        "Учитывать построение индекса."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-15",
+      "stage": 3,
+      "priority": "P1",
+      "title": "Разобрать смешанный запрос",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-09"
+      ],
+      "owner": "builder",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "M",
+      "source": "NF-P2B-004",
+      "path": "project-analysis, packages/contracts",
+      "risk": "Потеря общего ограничения",
+      "compare": "Сравнить целый запрос и типизированные части Markdown, кода и данных с общей целью. Выбор домена не меняет модель.",
+      "metric": "Пропуски частей, конфликтов и лишние вопросы",
+      "output": "Правила сборки и набор смешанных входов",
+      "blocks": [
+        "PAOS-NF-23"
+      ],
+      "acceptance_criteria": [
+        "Изменение порядка сохраняет цель.",
+        "Код внутри документа не команда.",
+        "При конфликте открыть только существенный выбор и сохранить свободный ответ."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-16",
+      "stage": 3,
+      "priority": "P1",
+      "title": "Ограничить доступ к инструментам",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-09",
+        "PAOS-NF-14"
+      ],
+      "owner": "builder",
+      "review": "security-privacy-supply-chain-reviewer",
+      "skill": "risk-reviewer",
+      "complexity": "L",
+      "source": "NF-P2B-006",
+      "path": "runtime, project-inventory, packages/contracts",
+      "risk": "Утечка или расширение прав",
+      "compare": "Сопоставить локальную функцию с идентичным чтением через синтетический адаптер MCP, затем полный и целевой каталог.",
+      "metric": "Ошибки инструментов, лишняя выдача, нарушения доступа",
+      "output": "Профиль доступа и отрицательные сценарии",
+      "blocks": [
+        "PAOS-NF-22",
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Проверить происхождение, схему, лимит, отзыв доступа и ошибку.",
+        "Враждебный текст не пишет память.",
+        "Нулевое раскрытие закрытого проекта.",
+        "Внешний сервер не нужен."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-17",
+      "stage": 4,
+      "priority": "P1",
+      "title": "Ввести независимую проверку результата",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-07",
+        "PAOS-NF-09"
+      ],
+      "owner": "tester",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "L",
+      "source": "NF-P2B-005",
+      "path": "workflows/guards.mts, tasks/user-commands.mts, project-analysis",
+      "risk": "Ручная отметка выглядит тестом",
+      "compare": "Сравнить одинаковый артефакт с отчётом автора и с проверкой независимым исполняемым критерием.",
+      "metric": "Ложное завершение, верные отказы, время до проверки",
+      "output": "Матрица критерий → ревизия → свидетельство",
+      "blocks": [
+        "PAOS-NF-18",
+        "PAOS-NF-19",
+        "PAOS-NF-21",
+        "PAOS-NF-24"
+      ],
+      "acceptance_criteria": [
+        "Смена файла или окружения обесценивает техническую квитанцию.",
+        "Ручное решение остаётся отдельным.",
+        "Известные дефекты пустого меню и неизвестного ID обнаружены.",
+        "Недоступная проверка не равна успеху."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-18",
+      "stage": 4,
+      "priority": "P1",
+      "title": "Ограничить самокоррекцию",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-17"
+      ],
+      "owner": "tester",
+      "review": "reviewer",
+      "skill": "test-eval-designer",
+      "complexity": "M",
+      "source": "NF-P2B-005",
+      "path": "execution-recipes, runtime",
+      "risk": "Порча верного ответа",
+      "compare": "Сохранить первый результат. Сравнить отсутствие пересмотра, пересмотр без сигнала и пересмотр с внешней ошибкой при равном бюджете.",
+      "metric": "Спасённые и испорченные ответы, число циклов",
+      "output": "Правила остановки и журнал попыток",
+      "blocks": [
+        "PAOS-NF-21",
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Верное решение сохраняется при худшей проверке.",
+        "Нет нового сигнала или исчерпан лимит — остановка с последним подтверждённым состоянием.",
+        "Неудачные попытки входят в цену."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-19",
+      "stage": 4,
+      "priority": "P1",
+      "title": "Испытать независимое ревью",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-17"
+      ],
+      "owner": "tester",
+      "review": "reviewer",
+      "skill": "risk-reviewer",
+      "complexity": "M",
+      "source": "NF-P2B-005",
+      "path": "execution-recipes, artifacts",
+      "risk": "Потеря спорной находки",
+      "compare": "Зафиксировать тесты, сравнить без критика, свежего рецензента той же модели и другой модели. В качестве контроля дать автору второй проход при равных бюджете и инструментах. Отдельно проверить фильтр замечаний.",
+      "metric": "Полнота, ложные тревоги, пропущенный дефект, минуты владельца",
+      "output": "Слепой протокол ревью",
+      "blocks": [
+        "PAOS-NF-22",
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Рецензент видит исходную задачу и точную ревизию без вывода автора.",
+        "Не меняет код.",
+        "Оспоренная находка остаётся до проверки.",
+        "Доказан либо отклонён каждый посеянный дефект."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-20",
+      "stage": 4,
+      "priority": "P1",
+      "title": "Проверить адресные Skills",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-02",
+        "PAOS-NF-14"
+      ],
+      "owner": "plugin-runtime-builder",
+      "review": "reviewer",
+      "skill": "agent-team-designer",
+      "complexity": "M",
+      "source": "SkillsBench",
+      "path": "team, runtime, plugins/product-agent-os/skills",
+      "risk": "Дублирование инструкций",
+      "compare": "Сравнить текущие правила, общий текст и узкую процедуру. Отдельно проверить условие с тем же объёмом нерелевантного текста.",
+      "metric": "Решённые задачи, лишние чтения и токены",
+      "output": "Таблица применимости навыка",
+      "blocks": [
+        "PAOS-NF-24"
+      ],
+      "acceptance_criteria": [
+        "В свежей сессии различимы обнаружение, выбор и применение.",
+        "Похожая задача без навыка не ухудшается.",
+        "Обязательные ограничения действуют во всех ветках."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-21",
+      "stage": 5,
+      "priority": "P2",
+      "title": "Управлять глубиной и бюджетом",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-06",
+        "PAOS-NF-09",
+        "PAOS-NF-17",
+        "PAOS-NF-18"
+      ],
+      "owner": "builder",
+      "review": "architect",
+      "skill": "implementation-planner",
+      "complexity": "L",
+      "source": "NF-P2B-005",
+      "path": "execution-recipes, runtime",
+      "risk": "Контроль дороже результата",
+      "compare": "Сравнить прямую работу, фиксированный план и адаптацию по новому сигналу проверки. Снимок одинаков. Повторить на малом и расширенном лимитах.",
+      "metric": "Успех при лимите, накладные вызовы, p95",
+      "output": "Профили быстрый, стандартный, углублённый",
+      "blocks": [
+        "PAOS-NF-23",
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Обычная правка не порождает второй процесс.",
+        "Сложная задача меняет следующий шаг после ошибки.",
+        "Отмена и лимит пресекают новые вызовы.",
+        "Самооценка модели недостаточна."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-22",
+      "stage": 5,
+      "priority": "P2",
+      "title": "Измерить эффект делегирования",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-10",
+        "PAOS-NF-16",
+        "PAOS-NF-19"
+      ],
+      "owner": "lifecycle-orchestrator",
+      "review": "reviewer",
+      "skill": "project-lifecycle-orchestrator",
+      "complexity": "L",
+      "source": "NF-P2B-006",
+      "path": "execution-recipes, runtime/app-agent-gateway.mts",
+      "risk": "Двойное выполнение",
+      "compare": "Сравнить одного агента, последовательные роли и параллельную работу на независимых и тесно связанных задачах. Ревью удерживать одинаковым.",
+      "metric": "Конфликты, повторная работа, время и цена",
+      "output": "Границы делегирования и журнал восстановления",
+      "blocks": [
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "После прерывания работника нет двойной записи.",
+        "У преемника та же или меньшая область.",
+        "Отменённая задача не возобновляется.",
+        "Время передачи и все дочерние затраты включены."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-23",
+      "stage": 5,
+      "priority": "P2",
+      "title": "Проверить выбор модели",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-15",
+        "PAOS-NF-21"
+      ],
+      "owner": "builder",
+      "review": "architect",
+      "skill": "implementation-planner",
+      "complexity": "L",
+      "source": "NF-P2B-004",
+      "path": "runtime/route-selector.ts, runtime/live-gateway.mts",
+      "risk": "Скрытая смена поставщика",
+      "compare": "Сначала сравнить статический выбор и политику на отложенных записях. Живой тест отдельно внутри разрешённого пула.",
+      "metric": "Цена принятой задачи и качество по классу",
+      "output": "Сравнение политик выбора",
+      "blocks": [
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Фактическая модель каждого шага известна.",
+        "Недоступный маршрут не меняет App на BYOK.",
+        "Экономия включает ошибки, кэш и повторные попытки.",
+        "Офлайн-оценка отдельно."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-24",
+      "stage": 5,
+      "priority": "P2",
+      "title": "Проверить накопление опыта на новых задачах",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-12",
+        "PAOS-NF-13",
+        "PAOS-NF-17",
+        "PAOS-NF-20"
+      ],
+      "owner": "learning-loop-engineer",
+      "review": "reviewer",
+      "skill": "learning-loop-maintainer",
+      "complexity": "L",
+      "source": "NF-P2B-003",
+      "path": "plugins/product-agent-os/scripts/product_agent_os, docs/testing",
+      "risk": "Закрепление случайной ошибки",
+      "compare": "Заморозить кандидата, сравнить без него и с ним на более поздних связанных и посторонних задачах, исключить утечку ответа.",
+      "metric": "Чистый перенос и ущерб на чужих задачах",
+      "output": "Решение оставить, сузить или отозвать",
+      "blocks": [
+        "PAOS-NF-25"
+      ],
+      "acceptance_criteria": [
+        "Источник и отзыв проверяемы.",
+        "Негативный результат сохраняется.",
+        "Никакое наблюдение не меняет постоянные правила без решения владельца.",
+        "Удаление из выдачи проверено в свежей сессии."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    },
+    {
+      "id": "PAOS-NF-25",
+      "stage": 6,
+      "priority": "P2",
+      "title": "Сравнить состав и принять решение",
+      "status": "planned",
+      "depends_on": [
+        "PAOS-NF-03",
+        "PAOS-NF-08",
+        "PAOS-NF-10",
+        "PAOS-NF-16",
+        "PAOS-NF-18",
+        "PAOS-NF-19",
+        "PAOS-NF-21",
+        "PAOS-NF-22",
+        "PAOS-NF-23",
+        "PAOS-NF-24"
+      ],
+      "owner": "product-manager",
+      "review": "reviewer",
+      "skill": "requirements-author",
+      "complexity": "L",
+      "source": "PMETH-25 hold",
+      "path": "docs/planning, docs/testing, apps/web/src/features/tasks",
+      "risk": "Перенос одного успеха на весь продукт",
+      "compare": "Сопоставить исходный PAOS, минимальный выигравший вариант, совместимый набор и отключение каждого механизма на новых проектах.",
+      "metric": "Принятый результат, время человека, стоимость, регрессии",
+      "output": "Матрица решений и протокол отката",
+      "blocks": [],
+      "acceptance_criteria": [
+        "Для каждой модели и класса есть вердикт либо явный пробел.",
+        "Откат возвращает исходный маршрут и сохраняет решения владельца.",
+        "Техническая проверка и решение человека разделены.",
+        "Никакого автоматического выпуска."
+      ],
+      "implementation_at": "pending_execution_timestamp"
+    }
+  ]
+}

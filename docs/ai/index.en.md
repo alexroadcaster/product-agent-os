@@ -1,5 +1,7 @@
 # AI and agents in Product-Agent OS
 
+[Neural Flow — original intent, evidence and integration boundaries](neural-flow.en.md) · proposal dated 30 Dec 2026.
+
 Source status: repository_source / static_source_review; 2026-11-15.
 
 Owner: runtime/agent owner + docs-maintainer. Scope: PAOS implementation at `61f6cd4cd048be478e88e2406c733f98b60bc434`. Update when the selector, gateway, contracts, execution boundaries or related tests change. Linked tests are verification routes, not new runs; activation and human acceptance need separate evidence.

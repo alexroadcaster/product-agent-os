@@ -55,7 +55,7 @@ Source status: bounded synthetic profile qualification, implemented_locally_veri
 
 SHA-256 сценария `m3-recovery-acceptance.mts` для повторного прогона —
 `fb00025b4e7c558176428a0ef2e2aa8f82513a75aacac458a2213fc65bf69b68`.
-[Команды повторной приёмки](../../../TEST.md#pmeth-23-create-closure)
+[Команды повторной приёмки](https://github.com/alexroadcaster/product-agent-os/blob/d9f7146b34e4807d75de673a27c46b17a2e565ea/TEST.md#L7-L13)
 
 ## Первичный прогон до исправления {#initial-qualification}
 
@@ -145,4 +145,4 @@ SHA-256 сценариев `pmeth-23-fsd-acceptance.mts`, `pmeth-23-write-accept
 `f9b8092951d497f8c70b3bf482adf30e5a3cf984d13c281411b77ad0612b8b91`,
 `154dd47c5894de4278df32da99cad11030680a37bfeaea7178afacef69ace1bf` и
 `c120561f7151ca3fb9b55986c591e4d592c79c5cb4686741b994b6f8516a072d`.
-[Команды проверок](../../../TEST.md#pmeth-23-expanded)
+[Команды проверок](https://github.com/alexroadcaster/product-agent-os/blob/d9f7146b34e4807d75de673a27c46b17a2e565ea/TEST.md#L15-L19)

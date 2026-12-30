@@ -1,5 +1,7 @@
 # AI и агенты Product-Agent OS
 
+[Neural Flow — исходная идея, результаты исследований и границы интеграции](neural-flow.md) · предложение от 30.12.2026.
+
 Source status: repository_source / static_source_review; 15.11.2026.
 
 Владелец: runtime/agent owner + docs-maintainer. Область: реализация PAOS на `61f6cd4cd048be478e88e2406c733f98b60bc434`. Обновлять при изменении селектора, gateway, контрактов, границ исполнения или связанных тестов. Описанные тесты — маршруты проверки, не новый прогон; фактическая активация и human acceptance требуют отдельного evidence.

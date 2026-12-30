@@ -102,7 +102,7 @@ remains `hold`. [B2 decision](paos-pmeth-b2-evidence.en.md#rollout-decision)
 Full Web 729/729 with no skips, focused Python 109/109, and Web typecheck and
 build passed. Recommendation browser 53/53. Standard native admission passed
 in all three modes and Stop. Recovery `modify` passed 68/68. Recovery `create`
-passed 46/47 and exited 1. [Commands](../../../TEST.md#pmeth-23-expanded)
+passed 46/47 and exited 1. [Commands](https://github.com/alexroadcaster/product-agent-os/blob/d9f7146b34e4807d75de673a27c46b17a2e565ea/TEST.md#L15-L19)
 
 [Russian evidence matrix](paos-pmeth-23-expanded-evidence.md#receipts) lists
 the exact local receipts and SHA-256 hashes of results and harnesses.

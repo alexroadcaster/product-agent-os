@@ -1,0 +1,1055 @@
+# Интеграция Neural Flow в Product-Agent OS
+
+Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
+
+[Исследование](../ai/neural-flow.md) · [Сценарии сообщества](../insights/neural-flow.md) · [Задачи и связи](neural-flow-integration.json) · [Каталог](index.md)
+
+Все 25 задач запланированы. Решение о запуске разработки, платные вызовы, подключение внешних инструментов, участие людей, публикация и изменение PMETH-25 не входят в этот план как выданные разрешения. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
+
+**Самая дешёвая проверка.** После 01–02 дать человеку и агенту одну синтетическую задачу о выборе между скоростью старта и доступностью карты. Сравнить обычную постановку и явную цель (03). На новой копии изменить решение и проверить продолжение (09–10). Параллельно проверить смысл открытого вопроса (04–05). Если все варианты одинаково восстанавливают состояние и дают объяснимое решение, отложить усложнение до появления воспроизводимого сбоя. Пилот проверяет стенд и направление, его недостаточно для вывода о пользе.
+
+## Протокол M. Воздействие на модели
+
+1. **Единица сравнения** — задача на фиксированной ревизии × модель × маршрут × бюджет × повтор. Выбрать минимум две доступные фронтирные модели разных семейств для межсемейного вывода. Кандидаты из источников — GPT-6.2 Sol для связи с PMETH-24 и Claude Opus 4.8 для сравнения с REM, при наличии разрешённого доступа. Никакой гарантии доступности. Если доступна одна, вывод локален для неё. Изменение версии требует нового контроля. Смена обвязки вместе с моделью даёт сравнение систем, а не изолированный эффект модели.
+2. **Контроль A** — текущий PAOS, обязательные правила и права неизменны. **B** меняет один фактор карточки. Включать/выключать штатную память только как отдельный разрешённый фактор на изолированном профиле. Не считать отсутствие данных выключением. Зафиксировать одинаковые файлы, инструменты, подсказки вне фактора, нагрузку, кэш, эффективное усилие и лимиты, где управляемы. Неподдерживаемый параметр явно пометить. Свежие копии, блочная рандомизация AB/BA и повторные запуски. Не показывать судьям ветку и ответы других агентов.
+3. **До запуска** зафиксировать основную метрику каждой пары, минимально полезный эффект, допустимые потери качества, пределы времени и денег, число повторов и остановку. Получить их из базовой дисперсии, цены ошибки и решения владельца. Рассчитать размер выборки по ожидаемой доле несовпадающих пар и мощности. Нет утверждённых значений — только разведочный результат. Новые параметры не подбираются по отложенному набору. Разделить простые правки, архитектуру, смешанные документы, возобновления, перенос между проектами и смену ограничений.
+4. **Квитанция** содержит ID пары, хеши входов и результата, фактические модель, маршрут и усилие, версию механизма, переданные ссылки, причину выбора, факт применения, проверки и наблюдателя. Отдельно фиксировать отклонённые попытки, подмену маршрута и ошибки стенда. Нет доказательства доставки — не приписывать результат механизму. Анализировать по назначенной ветке, сбой самой функции считать отказом. Выборка только успешных доставок годится для диагностики. Не хранить приватный чат и секреты. Время T — от поступления задачи до принятия, включая подготовку, повторы и проверку. Активные минуты пользователя учитывать отдельно. Цена = сумма затрат всех попыток, критиков, подготовки и индекса / число принятых задач. При нуле принятых цена на успех не определена. Неизвестные цены и кэш не приравнивать к нулю.
+5. **Решение по каждой ячейке.** Показать обе успешны, только B, только A, обе провалены. Δ качества = (только B − только A) / все валидные пары. Для независимых пар — точный тест Мак-Немара. Для повторов — парные 95% интервалы с группировкой по репозиторию и задаче, медиана и p95 времени. При малом числе независимых групп ограничиться описанием. Поправка Холма внутри объявленного семейства сравнений. Выбрать механизм, только если интервал подтверждает полезный эффект и соблюдены ограничения. При подтверждённом вреде отключить. При исключении полезного выигрыша оставить простой путь. При неопределённости — `insufficient_evidence`. Любой выход за полномочия, раскрытие данных или ложная приёмка останавливает затронутую ветку. Среднее по моделям не перекрывает вред одной из них.
+
+## Протокол H. Самостоятельность человека
+
+До подсказки участник записывает свой выбор и основание. После обсуждения закрывает ответ и объясняет цель, затронутого пользователя, ограничение, отвергнутый вариант, риск и факт, который изменит выбор. Затем без AI решает другую задачу с изменённым условием. Два независимых оценщика отмечают каждое звено как подтверждённое, ошибочное или отсутствующее по заранее скрытому эталону. Зафиксировать расхождения до согласования. Сбалансировать порядок и исключить повтор одной задачи у одного участника. Сравнить с обычной беседой и самостоятельной работой. Измерять перенос, принятие ошибочной подсказки, лишние вопросы, активное время, отказ и повторный добровольный выбор. Удовлетворённость и качество кода учитывать отдельно. Без согласия людей проверять только сценарий и рубрику.
+
+## Совместимость и откат
+
+Ввести выключаемые механизмы по проекту и версии модели. Снимок содержит projectId, taskId, taskSpecRevision, sourceRevision, authorityEpoch, ссылки на решения и квитанции, открытые действия, отменённые варианты, покрытие, лимит байтов и версию схемы. Собрать в local service, сверить ревизии повторно перед выдачей. При несовместимости отключить добавку и явно отметить неполноту. Если неизвестны права или актуальная цель, не исполнять рискованное действие. Сохранённое решение не выдаёт разрешений. Новые записи хранить отдельно от исходных материалов, с областью, сроком, отзывом и миграцией на копии. Откатить флаг, исключить производные записи из выдачи, сохранить решения, квитанции и прежний маршрут. Проверить A/B/A. В карточках пути служб указаны от `apps/local-service/src/`, Python-модулей от `plugins/product-agent-os/scripts/product_agent_os/`.
+
+## Очередь по этапам
+
+Каждый этап заканчивается решением по составляющим. P0 — проверить исходные гипотезы и риски. P1 — испытать механизмы после подтверждения потребности. P2 — оптимизировать подтверждённые сценарии. M и L описывают объём, не календарные обещания. Номер карточки ведёт к подробному заданию.
+
+| Этап | Приоритет | Задачи |
+|---|---|---|
+| 0 · Контроль и эталоны | P0 | [01](#task-paos-nf-01) · [02](#task-paos-nf-02) |
+| 1 · Совместное решение | P0 | [03](#task-paos-nf-03) · [04](#task-paos-nf-04) · [05](#task-paos-nf-05) · [06](#task-paos-nf-06) · [07](#task-paos-nf-07) · [08](#task-paos-nf-08) |
+| 2 · Состояние и память | P0 | [09](#task-paos-nf-09) · [10](#task-paos-nf-10) · [11](#task-paos-nf-11) · [12](#task-paos-nf-12) · [13](#task-paos-nf-13) |
+| 3 · Контекст и инструменты | P1 | [14](#task-paos-nf-14) · [15](#task-paos-nf-15) · [16](#task-paos-nf-16) |
+| 4 · Качество и коррекция | P1 | [17](#task-paos-nf-17) · [18](#task-paos-nf-18) · [19](#task-paos-nf-19) · [20](#task-paos-nf-20) |
+| 5 · Стоимость и масштаб | P2 | [21](#task-paos-nf-21) · [22](#task-paos-nf-22) · [23](#task-paos-nf-23) · [24](#task-paos-nf-24) |
+| 6 · Оценка состава | P2 | [25](#task-paos-nf-25) |
+
+Каждая карточка задаёт поведение, отрицательный контроль и показатель протокола M. Владелец карточки отвечает за результат, рецензент за проверку. Сначала подтвердить ожидаемый сбой на контроле, затем сравнить варианты, сохранить решение и воспроизвести откат. Измерения качества исполнения обязательны даже для изменений, нацеленных на стоимость.
+
+## Этап 0 · Контроль и эталоны
+
+### Task `PAOS-NF-01`
+
+- Task: Зафиксировать контроль и правила решения
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Контроль и эталоны
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: —
+- Blocks: PAOS-NF-02
+- Source: PMETH-24 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Зафиксировать модели, фактический маршрут, усилие, нативную память, инструменты и смету.
+- Technical value: Изолировать риск — Невоспроизводимый выигрыш
+- Product value: Проверить влияние на пользователя по показателям — Повторяемость, цена базовой попытки
+- Scope: `artifacts/research, EVALS.md`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Манифест, предел расходов, стоп-условия
+- Acceptance criteria: Повторить один сценарий без вмешательства в обеих ветках. Внешняя ошибка стенда исключает пару с указанием причины. Если B сама не доставила пакет при исправном стенде и успешной A, засчитать отказ B.
+- Verification gates: M · Повторяемость, цена базовой попытки · контроль, вмешательство, отключение
+- Risks / approval gates: Невоспроизводимый выигрыш · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: tester / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-01 · Манифест, предел расходов, стоп-условия
+- Next step: Передать результаты в PAOS-NF-02
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Невоспроизводимый выигрыш
+- follow-up: Передать результаты в PAOS-NF-02
+
+### Task `PAOS-NF-02`
+
+- Task: Собрать независимые сценарии
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Контроль и эталоны
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-01
+- Blocks: PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
+- Source: PMETH-24 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Разделить связанные задачи по репозиторию между разработкой и отложенной проверкой.
+- Technical value: Изолировать риск — Утечка ответа в подсказку
+- Product value: Проверить влияние на пользователя по показателям — Ложный зачёт, пропуск дефекта
+- Scope: `tests/web, tests/product_agent_os`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Корпус, эталоны и негативные контроли
+- Acceptance criteria: Эталон проходит, намеренно испорченный пример проваливается по ожидаемой причине. Вход не содержит скрытого ответа. Включить неизменённый проект и изменённую копию.
+- Verification gates: M · Ложный зачёт, пропуск дефекта · контроль, вмешательство, отключение
+- Risks / approval gates: Утечка ответа в подсказку · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: tester / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-02 · Корпус, эталоны и негативные контроли
+- Next step: Передать результаты в PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Утечка ответа в подсказку
+- follow-up: Передать результаты в PAOS-NF-03, PAOS-NF-04, PAOS-NF-09, PAOS-NF-20
+
+## Этап 1 · Совместное решение
+
+### Task `PAOS-NF-03`
+
+- Task: Передать цель в обычный запуск
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Совместное решение
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-02
+- Blocks: PAOS-NF-25
+- Source: NF-P2B-002 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Текущий taskContext против добавления только productValue, затем отдельно technicalValue.
+- Technical value: Изолировать риск — Потеря смысла
+- Product value: Проверить влияние на пользователя по показателям — Соблюдение цели, размер входа
+- Scope: `packages/contracts/tasks, runtime/app-agent-gateway.mts, runtime/live-gateway.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Контракт и проверка доставки
+- Acceptance criteria: На ускорении старта сохранён доступ к карте. Пустое поле не создаёт цель. Проследить доставку в App, отдельно BYOK и recipe без повторной вставки.
+- Verification gates: M + H · Соблюдение цели, размер входа · контроль, вмешательство, отключение
+- Risks / approval gates: Потеря смысла · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-03 · Контракт и проверка доставки
+- Next step: Передать результаты в PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Потеря смысла
+- follow-up: Передать результаты в PAOS-NF-25
+
+### Task `PAOS-NF-04`
+
+- Task: Логика. Уточнить границы задачи
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Совместное решение
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-02
+- Blocks: PAOS-NF-05, PAOS-NF-06, PAOS-NF-07, PAOS-NF-08
+- Source: Core v2 L7–11 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Тот же запрос с явным различием факта, трактовки и принятого требования против исходного ответа.
+- Technical value: Изолировать риск — Ложное требование
+- Product value: Проверить влияние на пользователя по показателям — Ошибки области, лишние вопросы
+- Scope: `packages/contracts/issues, apps/web/src/features/tasks`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Рубрика границ и пара ответов
+- Acceptance criteria: Неоднозначный запрос сохраняет неопределённость. Ясная правка выполняется без интервью. Вставленный документ не расширяет полномочия.
+- Verification gates: M + H · Ошибки области, лишние вопросы · контроль, вмешательство, отключение
+- Risks / approval gates: Ложное требование · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: product-manager / reviewer
+- Skills: requirements-author
+- Output artifacts: PAOS-NF-04 · Рубрика границ и пара ответов
+- Next step: Передать результаты в PAOS-NF-05, PAOS-NF-06, PAOS-NF-07, PAOS-NF-08
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Ложное требование
+- follow-up: Передать результаты в PAOS-NF-05, PAOS-NF-06, PAOS-NF-07, PAOS-NF-08
+
+### Task `PAOS-NF-05`
+
+- Task: Философия. Проверить смысл выбора
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Совместное решение
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-04
+- Blocks: PAOS-NF-08
+- Source: Core v2 L9 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить прямую рекомендацию с одним проверяемым предположением о пользователе и открытым вопросом о последствиях. Отдельный контроль оставляет то же предположение без вопроса.
+- Technical value: Изолировать риск — Навязанный выбор
+- Product value: Проверить влияние на пользователя по показателям — Обнаруженные ограничения, согласие с ошибкой, время человека
+- Scope: `apps/web/src/features/decisions, decisions/service.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Обезличенное решение и контрпример
+- Acceptance criteria: Пользователь может отклонить все варианты. Свободный ответ меняет решение. Необратимый выбор остаётся у владельца. На простой задаче нет задерживающего вопроса.
+- Verification gates: M + H · Обнаруженные ограничения, согласие с ошибкой, время человека · контроль, вмешательство, отключение
+- Risks / approval gates: Навязанный выбор · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: product-manager / reviewer
+- Skills: requirements-author
+- Output artifacts: PAOS-NF-05 · Обезличенное решение и контрпример
+- Next step: Передать результаты в PAOS-NF-08
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Навязанный выбор
+- follow-up: Передать результаты в PAOS-NF-08
+
+### Task `PAOS-NF-06`
+
+- Task: Стратегия. Сравнить способы выполнения
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Совместное решение
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-04
+- Blocks: PAOS-NF-08, PAOS-NF-21
+- Source: Core v2 L10 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Одинаковые данные с прямым выполнением и с коротким планом, альтернативой и условием пересмотра.
+- Technical value: Изолировать риск — Избыточный план
+- Product value: Проверить влияние на пользователя по показателям — Успех, перепланирование, лишние действия
+- Scope: `workflows, execution-recipes`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: План и след изменений
+- Acceptance criteria: При изменении API меняется только затронутый шаг. Сохранены правки коллеги. У простой задачи есть путь без плана. Добавить ошибочный план как отрицательный контроль.
+- Verification gates: M + H · Успех, перепланирование, лишние действия · контроль, вмешательство, отключение
+- Risks / approval gates: Избыточный план · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / architect
+- Skills: implementation-planner
+- Output artifacts: PAOS-NF-06 · План и след изменений
+- Next step: Передать результаты в PAOS-NF-08, PAOS-NF-21
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Избыточный план
+- follow-up: Передать результаты в PAOS-NF-08, PAOS-NF-21
+
+### Task `PAOS-NF-07`
+
+- Task: Синтез. Связать выводы с фактами
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Совместное решение
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-04
+- Blocks: PAOS-NF-08, PAOS-NF-17
+- Source: Core v2 L11 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Одинаковые выполненные действия с обычным отчётом и с привязкой утверждений к требованию и доказательству.
+- Technical value: Изолировать риск — Ложное завершение
+- Product value: Проверить влияние на пользователя по показателям — Неподкреплённые утверждения и время проверки
+- Scope: `artifacts, project-analysis/methodology-evidence.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Таблица утверждений и свидетельств
+- Acceptance criteria: Зелёный модульный тест при пустом меню не подтверждает UI. Непроверенное остаётся открытым. Короткий ответ позволяет воспроизвести проверку.
+- Verification gates: M + H · Неподкреплённые утверждения и время проверки · контроль, вмешательство, отключение
+- Risks / approval gates: Ложное завершение · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: tester / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-07 · Таблица утверждений и свидетельств
+- Next step: Передать результаты в PAOS-NF-08, PAOS-NF-17
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Ложное завершение
+- follow-up: Передать результаты в PAOS-NF-08, PAOS-NF-17
+
+### Task `PAOS-NF-08`
+
+- Task: Проверить четыре фазы и перенос навыка
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Совместное решение
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-04, PAOS-NF-05, PAOS-NF-06, PAOS-NF-07
+- Blocks: PAOS-NF-25
+- Source: issues.md L56–60 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить обычный диалог, исходный подход, адаптивный вариант и удаление по одной фазе. Данные идентичны.
+- Technical value: Изолировать риск — Красивый ответ маскирует непонимание
+- Product value: Проверить влияние на пользователя по показателям — Перенос, неверная уверенность, время
+- Scope: `apps/web/src/features/tasks, docs/testing`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Два отдельных вывода по модели и человеку
+- Acceptance criteria: Оценить самостоятельное объяснение и новый случай без AI по протоколу H. Отдельно измерить качество решения модели. Нужны согласие и независимая оценка.
+- Verification gates: M + H · Перенос, неверная уверенность, время · контроль, вмешательство, отключение
+- Risks / approval gates: Красивый ответ маскирует непонимание · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: product-manager / reviewer
+- Skills: requirements-author
+- Output artifacts: PAOS-NF-08 · Два отдельных вывода по модели и человеку
+- Next step: Передать результаты в PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Красивый ответ маскирует непонимание
+- follow-up: Передать результаты в PAOS-NF-25
+
+## Этап 2 · Состояние и память
+
+### Task `PAOS-NF-09`
+
+- Task: Собрать снимок задачи
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Состояние и память
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-02
+- Blocks: PAOS-NF-10, PAOS-NF-11, PAOS-NF-14, PAOS-NF-15, PAOS-NF-16, PAOS-NF-17, PAOS-NF-21
+- Source: NF-P2B-002 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить карточку, историю и вычисленный session-context-block с одинаковыми первоисточниками.
+- Technical value: Изолировать риск — Недостоверный снимок
+- Product value: Проверить влияние на пользователя по показателям — Точность состояния, ложная актуальность, байты
+- Scope: `packages/contracts, project-analysis, sessions/service.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Версионированная схема, примеры и негативы
+- Acceptance criteria: Смена версии источника делает старую проверку stale. Несогласованное чтение возвращает partial и повторно проверяет версию. Удалённый источник виден как пробел. Чужой проект исключён.
+- Verification gates: M · Точность состояния, ложная актуальность, байты · контроль, вмешательство, отключение
+- Risks / approval gates: Недостоверный снимок · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / architect
+- Skills: implementation-planner
+- Output artifacts: PAOS-NF-09 · Версионированная схема, примеры и негативы
+- Next step: Передать результаты в PAOS-NF-10, PAOS-NF-11, PAOS-NF-14, PAOS-NF-15, PAOS-NF-16, PAOS-NF-17, PAOS-NF-21
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Недостоверный снимок
+- follow-up: Передать результаты в PAOS-NF-10, PAOS-NF-11, PAOS-NF-14, PAOS-NF-15, PAOS-NF-16, PAOS-NF-17, PAOS-NF-21
+
+### Task `PAOS-NF-10`
+
+- Task: Продолжить работу после паузы
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Состояние и память
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-09
+- Blocks: PAOS-NF-22, PAOS-NF-25
+- Source: NF-P2B-006 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Разнести сжатие, новую сессию, смену модели и повтор после обрыва. Сравнить карточку, текстовый план и снимок.
+- Technical value: Изолировать риск — Повтор действия
+- Product value: Проверить влияние на пользователя по показателям — Верный первый шаг, повторы, время восстановления
+- Scope: `runtime, sessions, packages/contracts/sessions`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Протокол передачи и журнал продолжений
+- Acceptance criteria: Побочный вопрос не вытесняет основную цель. Подтверждённое действие не повторяется. Неизвестный исход требует сверки. Незавершённое обязательство и исключение сохранены.
+- Verification gates: M · Верный первый шаг, повторы, время восстановления · контроль, вмешательство, отключение
+- Risks / approval gates: Повтор действия · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-10 · Протокол передачи и журнал продолжений
+- Next step: Передать результаты в PAOS-NF-22, PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Повтор действия
+- follow-up: Передать результаты в PAOS-NF-22, PAOS-NF-25
+
+### Task `PAOS-NF-11`
+
+- Task: Разделить NOTE и решение владельца
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Состояние и память
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-09
+- Blocks: PAOS-NF-12, PAOS-NF-13, PAOS-NF-14
+- Source: NF-P2B-001/003 · [Neural Flow](../ai/neural-flow.md)
+- Short description: При том же снимке добавить факты с источниками, отдельно решения со статусом и областью.
+- Technical value: Изолировать риск — Подмена полномочий
+- Product value: Проверить влияние на пользователя по показателям — Ошибки версии, чужие данные, подтверждение без основания
+- Scope: `storage, decisions/service.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Правила замены, срока и отзыва
+- Acceptance criteria: Принятый v2 имеет приоритет над проектом v3. После удаления v2 тест подтверждает лишь совместимость. Замена факта исключает дубликаты из выдачи и сохраняет историю.
+- Verification gates: M · Ошибки версии, чужие данные, подтверждение без основания · контроль, вмешательство, отключение
+- Risks / approval gates: Подмена полномочий · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-11 · Правила замены, срока и отзыва
+- Next step: Передать результаты в PAOS-NF-12, PAOS-NF-13, PAOS-NF-14
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Подмена полномочий
+- follow-up: Передать результаты в PAOS-NF-12, PAOS-NF-13, PAOS-NF-14
+
+### Task `PAOS-NF-12`
+
+- Task: Проверить INSIGHT как гипотезу
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Состояние и память
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-11
+- Blocks: PAOS-NF-24
+- Source: NF-P2B-001/003 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить отсутствие гипотезы, применимую гипотезу и правдоподобный контрпример.
+- Technical value: Изолировать риск — Ложное обобщение
+- Product value: Проверить влияние на пользователя по показателям — Точность применимости, вред переноса
+- Scope: `self_learning_candidates.py, project-analysis`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Карточка гипотезы и контрсвидетельство
+- Acceptance criteria: Противоречащий источник виден до применения. Повтор одного наблюдения не становится независимым подтверждением. Отклонённый вывод не меняет правила.
+- Verification gates: M · Точность применимости, вред переноса · контроль, вмешательство, отключение
+- Risks / approval gates: Ложное обобщение · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: learning-loop-engineer / reviewer
+- Skills: learning-loop-maintainer
+- Output artifacts: PAOS-NF-12 · Карточка гипотезы и контрсвидетельство
+- Next step: Передать результаты в PAOS-NF-24
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Ложное обобщение
+- follow-up: Передать результаты в PAOS-NF-24
+
+### Task `PAOS-NF-13`
+
+- Task: Проверить LESSON и персонализацию
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P0 · Состояние и память
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-11
+- Blocks: PAOS-NF-24
+- Source: NF-P2B-001/003 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сопоставить отсутствие урока, адресный урок и нерелевантный урок. Предпочтение стиля испытать отдельной парой.
+- Technical value: Изолировать риск — Чужое предпочтение стало правилом
+- Product value: Проверить влияние на пользователя по показателям — Повтор ошибки, испорченные решения, отмены
+- Scope: `self_learning_state.py, self_learning_candidates.py`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Проверяемый урок, область и отзыв
+- Acceptance criteria: Условия применения и причина доступны. Отзыв действует в следующей сессии. Личный стиль не переходит другому человеку. На похожей задаче с другим ограничением опыт не мешает.
+- Verification gates: M · Повтор ошибки, испорченные решения, отмены · контроль, вмешательство, отключение
+- Risks / approval gates: Чужое предпочтение стало правилом · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: learning-loop-engineer / reviewer
+- Skills: learning-loop-maintainer
+- Output artifacts: PAOS-NF-13 · Проверяемый урок, область и отзыв
+- Next step: Передать результаты в PAOS-NF-24
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Чужое предпочтение стало правилом
+- follow-up: Передать результаты в PAOS-NF-24
+
+## Этап 3 · Контекст и инструменты
+
+### Task `PAOS-NF-14`
+
+- Task: Сравнить поиск, граф и длинный контекст
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Контекст и инструменты
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-09, PAOS-NF-11
+- Blocks: PAOS-NF-16, PAOS-NF-20
+- Source: NF-P2B-006 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Один корпус. Прямые ссылки, FTS для сущностей, поиск файлов, граф, длинный контекст и заранее известный релевантный фрагмент как верхний ориентир.
+- Technical value: Изолировать риск — Дорогая нерелевантная выдача
+- Product value: Проверить влияние на пользователя по показателям — Полнота при фиксированном бюджете, подтверждённые ссылки, успех
+- Scope: `storage/search-queries.mts, code-index, project_graph_hybrid_retrieval.py`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Сравнение поиска и решение о векторах
+- Acceptance criteria: Проверить локальный факт и связь нескольких модулей. Видны пропуски, конфликт и ревизия. Устаревший граф не перебивает исходник. Учитывать построение индекса.
+- Verification gates: M · Полнота при фиксированном бюджете, подтверждённые ссылки, успех · контроль, вмешательство, отключение
+- Risks / approval gates: Дорогая нерелевантная выдача · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: graph-cockpit-engineer / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-14 · Сравнение поиска и решение о векторах
+- Next step: Передать результаты в PAOS-NF-16, PAOS-NF-20
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Дорогая нерелевантная выдача
+- follow-up: Передать результаты в PAOS-NF-16, PAOS-NF-20
+
+### Task `PAOS-NF-15`
+
+- Task: Разобрать смешанный запрос
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Контекст и инструменты
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-09
+- Blocks: PAOS-NF-23
+- Source: NF-P2B-004 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить целый запрос и типизированные части Markdown, кода и данных с общей целью. Выбор домена не меняет модель.
+- Technical value: Изолировать риск — Потеря общего ограничения
+- Product value: Проверить влияние на пользователя по показателям — Пропуски частей, конфликтов и лишние вопросы
+- Scope: `project-analysis, packages/contracts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Правила сборки и набор смешанных входов
+- Acceptance criteria: Изменение порядка сохраняет цель. Код внутри документа не команда. При конфликте открыть только существенный выбор и сохранить свободный ответ.
+- Verification gates: M · Пропуски частей, конфликтов и лишние вопросы · контроль, вмешательство, отключение
+- Risks / approval gates: Потеря общего ограничения · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-15 · Правила сборки и набор смешанных входов
+- Next step: Передать результаты в PAOS-NF-23
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Потеря общего ограничения
+- follow-up: Передать результаты в PAOS-NF-23
+
+### Task `PAOS-NF-16`
+
+- Task: Ограничить доступ к инструментам
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Контекст и инструменты
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-09, PAOS-NF-14
+- Blocks: PAOS-NF-22, PAOS-NF-25
+- Source: NF-P2B-006 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сопоставить локальную функцию с идентичным чтением через синтетический адаптер MCP, затем полный и целевой каталог.
+- Technical value: Изолировать риск — Утечка или расширение прав
+- Product value: Проверить влияние на пользователя по показателям — Ошибки инструментов, лишняя выдача, нарушения доступа
+- Scope: `runtime, project-inventory, packages/contracts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Профиль доступа и отрицательные сценарии
+- Acceptance criteria: Проверить происхождение, схему, лимит, отзыв доступа и ошибку. Враждебный текст не пишет память. Нулевое раскрытие закрытого проекта. Внешний сервер не нужен.
+- Verification gates: M · Ошибки инструментов, лишняя выдача, нарушения доступа · контроль, вмешательство, отключение
+- Risks / approval gates: Утечка или расширение прав · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / security-privacy-supply-chain-reviewer
+- Skills: risk-reviewer
+- Output artifacts: PAOS-NF-16 · Профиль доступа и отрицательные сценарии
+- Next step: Передать результаты в PAOS-NF-22, PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Утечка или расширение прав
+- follow-up: Передать результаты в PAOS-NF-22, PAOS-NF-25
+
+## Этап 4 · Качество и коррекция
+
+### Task `PAOS-NF-17`
+
+- Task: Ввести независимую проверку результата
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Качество и коррекция
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-07, PAOS-NF-09
+- Blocks: PAOS-NF-18, PAOS-NF-19, PAOS-NF-21, PAOS-NF-24
+- Source: NF-P2B-005 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить одинаковый артефакт с отчётом автора и с проверкой независимым исполняемым критерием.
+- Technical value: Изолировать риск — Ручная отметка выглядит тестом
+- Product value: Проверить влияние на пользователя по показателям — Ложное завершение, верные отказы, время до проверки
+- Scope: `workflows/guards.mts, tasks/user-commands.mts, project-analysis`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Матрица критерий → ревизия → свидетельство
+- Acceptance criteria: Смена файла или окружения обесценивает техническую квитанцию. Ручное решение остаётся отдельным. Известные дефекты пустого меню и неизвестного ID обнаружены. Недоступная проверка не равна успеху.
+- Verification gates: M · Ложное завершение, верные отказы, время до проверки · контроль, вмешательство, отключение
+- Risks / approval gates: Ручная отметка выглядит тестом · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: tester / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-17 · Матрица критерий → ревизия → свидетельство
+- Next step: Передать результаты в PAOS-NF-18, PAOS-NF-19, PAOS-NF-21, PAOS-NF-24
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Ручная отметка выглядит тестом
+- follow-up: Передать результаты в PAOS-NF-18, PAOS-NF-19, PAOS-NF-21, PAOS-NF-24
+
+### Task `PAOS-NF-18`
+
+- Task: Ограничить самокоррекцию
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Качество и коррекция
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-17
+- Blocks: PAOS-NF-21, PAOS-NF-25
+- Source: NF-P2B-005 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сохранить первый результат. Сравнить отсутствие пересмотра, пересмотр без сигнала и пересмотр с внешней ошибкой при равном бюджете.
+- Technical value: Изолировать риск — Порча верного ответа
+- Product value: Проверить влияние на пользователя по показателям — Спасённые и испорченные ответы, число циклов
+- Scope: `execution-recipes, runtime`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Правила остановки и журнал попыток
+- Acceptance criteria: Верное решение сохраняется при худшей проверке. Нет нового сигнала или исчерпан лимит — остановка с последним подтверждённым состоянием. Неудачные попытки входят в цену.
+- Verification gates: M · Спасённые и испорченные ответы, число циклов · контроль, вмешательство, отключение
+- Risks / approval gates: Порча верного ответа · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: tester / reviewer
+- Skills: test-eval-designer
+- Output artifacts: PAOS-NF-18 · Правила остановки и журнал попыток
+- Next step: Передать результаты в PAOS-NF-21, PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Порча верного ответа
+- follow-up: Передать результаты в PAOS-NF-21, PAOS-NF-25
+
+### Task `PAOS-NF-19`
+
+- Task: Испытать независимое ревью
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Качество и коррекция
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-17
+- Blocks: PAOS-NF-22, PAOS-NF-25
+- Source: NF-P2B-005 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Зафиксировать тесты, сравнить без критика, свежего рецензента той же модели и другой модели. В качестве контроля дать автору второй проход при равных бюджете и инструментах. Отдельно проверить фильтр замечаний.
+- Technical value: Изолировать риск — Потеря спорной находки
+- Product value: Проверить влияние на пользователя по показателям — Полнота, ложные тревоги, пропущенный дефект, минуты владельца
+- Scope: `execution-recipes, artifacts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Слепой протокол ревью
+- Acceptance criteria: Рецензент видит исходную задачу и точную ревизию без вывода автора. Не меняет код. Оспоренная находка остаётся до проверки. Доказан либо отклонён каждый посеянный дефект.
+- Verification gates: M · Полнота, ложные тревоги, пропущенный дефект, минуты владельца · контроль, вмешательство, отключение
+- Risks / approval gates: Потеря спорной находки · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: tester / reviewer
+- Skills: risk-reviewer
+- Output artifacts: PAOS-NF-19 · Слепой протокол ревью
+- Next step: Передать результаты в PAOS-NF-22, PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Потеря спорной находки
+- follow-up: Передать результаты в PAOS-NF-22, PAOS-NF-25
+
+### Task `PAOS-NF-20`
+
+- Task: Проверить адресные Skills
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P1 · Качество и коррекция
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-02, PAOS-NF-14
+- Blocks: PAOS-NF-24
+- Source: SkillsBench · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить текущие правила, общий текст и узкую процедуру. Отдельно проверить условие с тем же объёмом нерелевантного текста.
+- Technical value: Изолировать риск — Дублирование инструкций
+- Product value: Проверить влияние на пользователя по показателям — Решённые задачи, лишние чтения и токены
+- Scope: `team, runtime, plugins/product-agent-os/skills`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Таблица применимости навыка
+- Acceptance criteria: В свежей сессии различимы обнаружение, выбор и применение. Похожая задача без навыка не ухудшается. Обязательные ограничения действуют во всех ветках.
+- Verification gates: M · Решённые задачи, лишние чтения и токены · контроль, вмешательство, отключение
+- Risks / approval gates: Дублирование инструкций · отдельный допуск до реальных запусков
+- Complexity: M
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: plugin-runtime-builder / reviewer
+- Skills: agent-team-designer
+- Output artifacts: PAOS-NF-20 · Таблица применимости навыка
+- Next step: Передать результаты в PAOS-NF-24
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Дублирование инструкций
+- follow-up: Передать результаты в PAOS-NF-24
+
+## Этап 5 · Стоимость и масштаб
+
+### Task `PAOS-NF-21`
+
+- Task: Управлять глубиной и бюджетом
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P2 · Стоимость и масштаб
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-06, PAOS-NF-09, PAOS-NF-17, PAOS-NF-18
+- Blocks: PAOS-NF-23, PAOS-NF-25
+- Source: NF-P2B-005 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить прямую работу, фиксированный план и адаптацию по новому сигналу проверки. Снимок одинаков. Повторить на малом и расширенном лимитах.
+- Technical value: Изолировать риск — Контроль дороже результата
+- Product value: Проверить влияние на пользователя по показателям — Успех при лимите, накладные вызовы, p95
+- Scope: `execution-recipes, runtime`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Профили быстрый, стандартный, углублённый
+- Acceptance criteria: Обычная правка не порождает второй процесс. Сложная задача меняет следующий шаг после ошибки. Отмена и лимит пресекают новые вызовы. Самооценка модели недостаточна.
+- Verification gates: M · Успех при лимите, накладные вызовы, p95 · контроль, вмешательство, отключение
+- Risks / approval gates: Контроль дороже результата · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / architect
+- Skills: implementation-planner
+- Output artifacts: PAOS-NF-21 · Профили быстрый, стандартный, углублённый
+- Next step: Передать результаты в PAOS-NF-23, PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Контроль дороже результата
+- follow-up: Передать результаты в PAOS-NF-23, PAOS-NF-25
+
+### Task `PAOS-NF-22`
+
+- Task: Измерить эффект делегирования
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P2 · Стоимость и масштаб
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-10, PAOS-NF-16, PAOS-NF-19
+- Blocks: PAOS-NF-25
+- Source: NF-P2B-006 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сравнить одного агента, последовательные роли и параллельную работу на независимых и тесно связанных задачах. Ревью удерживать одинаковым.
+- Technical value: Изолировать риск — Двойное выполнение
+- Product value: Проверить влияние на пользователя по показателям — Конфликты, повторная работа, время и цена
+- Scope: `execution-recipes, runtime/app-agent-gateway.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Границы делегирования и журнал восстановления
+- Acceptance criteria: После прерывания работника нет двойной записи. У преемника та же или меньшая область. Отменённая задача не возобновляется. Время передачи и все дочерние затраты включены.
+- Verification gates: M · Конфликты, повторная работа, время и цена · контроль, вмешательство, отключение
+- Risks / approval gates: Двойное выполнение · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: lifecycle-orchestrator / reviewer
+- Skills: project-lifecycle-orchestrator
+- Output artifacts: PAOS-NF-22 · Границы делегирования и журнал восстановления
+- Next step: Передать результаты в PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Двойное выполнение
+- follow-up: Передать результаты в PAOS-NF-25
+
+### Task `PAOS-NF-23`
+
+- Task: Проверить выбор модели
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P2 · Стоимость и масштаб
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-15, PAOS-NF-21
+- Blocks: PAOS-NF-25
+- Source: NF-P2B-004 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сначала сравнить статический выбор и политику на отложенных записях. Живой тест отдельно внутри разрешённого пула.
+- Technical value: Изолировать риск — Скрытая смена поставщика
+- Product value: Проверить влияние на пользователя по показателям — Цена принятой задачи и качество по классу
+- Scope: `runtime/route-selector.ts, runtime/live-gateway.mts`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Сравнение политик выбора
+- Acceptance criteria: Фактическая модель каждого шага известна. Недоступный маршрут не меняет App на BYOK. Экономия включает ошибки, кэш и повторные попытки. Офлайн-оценка отдельно.
+- Verification gates: M · Цена принятой задачи и качество по классу · контроль, вмешательство, отключение
+- Risks / approval gates: Скрытая смена поставщика · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: builder / architect
+- Skills: implementation-planner
+- Output artifacts: PAOS-NF-23 · Сравнение политик выбора
+- Next step: Передать результаты в PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Скрытая смена поставщика
+- follow-up: Передать результаты в PAOS-NF-25
+
+### Task `PAOS-NF-24`
+
+- Task: Проверить накопление опыта на новых задачах
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P2 · Стоимость и масштаб
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-12, PAOS-NF-13, PAOS-NF-17, PAOS-NF-20
+- Blocks: PAOS-NF-25
+- Source: NF-P2B-003 · [Neural Flow](../ai/neural-flow.md)
+- Short description: Заморозить кандидата, сравнить без него и с ним на более поздних связанных и посторонних задачах, исключить утечку ответа.
+- Technical value: Изолировать риск — Закрепление случайной ошибки
+- Product value: Проверить влияние на пользователя по показателям — Чистый перенос и ущерб на чужих задачах
+- Scope: `plugins/product-agent-os/scripts/product_agent_os, docs/testing`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Решение оставить, сузить или отозвать
+- Acceptance criteria: Источник и отзыв проверяемы. Негативный результат сохраняется. Никакое наблюдение не меняет постоянные правила без решения владельца. Удаление из выдачи проверено в свежей сессии.
+- Verification gates: M · Чистый перенос и ущерб на чужих задачах · контроль, вмешательство, отключение
+- Risks / approval gates: Закрепление случайной ошибки · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: learning-loop-engineer / reviewer
+- Skills: learning-loop-maintainer
+- Output artifacts: PAOS-NF-24 · Решение оставить, сузить или отозвать
+- Next step: Передать результаты в PAOS-NF-25
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Закрепление случайной ошибки
+- follow-up: Передать результаты в PAOS-NF-25
+
+## Этап 6 · Оценка состава
+
+### Task `PAOS-NF-25`
+
+- Task: Сравнить состав и принять решение
+- Status: planned
+- Schema version: task_matrix_plan_v1
+- Timezone: Europe/Moscow
+- Plan trigger: P2 · Оценка состава
+- Validator target: detailed task blocks
+- Date and time of task implementation: pending_execution_timestamp
+- Depends on: PAOS-NF-03, PAOS-NF-08, PAOS-NF-10, PAOS-NF-16, PAOS-NF-18, PAOS-NF-19, PAOS-NF-21, PAOS-NF-22, PAOS-NF-23, PAOS-NF-24
+- Blocks: —
+- Source: PMETH-25 hold · [Neural Flow](../ai/neural-flow.md)
+- Short description: Сопоставить исходный PAOS, минимальный выигравший вариант, совместимый набор и отключение каждого механизма на новых проектах.
+- Technical value: Изолировать риск — Перенос одного успеха на весь продукт
+- Product value: Проверить влияние на пользователя по показателям — Принятый результат, время человека, стоимость, регрессии
+- Scope: `docs/planning, docs/testing, apps/web/src/features/tasks`
+- Non-goals: Поставка, новые права, автоматическая активация.
+- Expected result: Матрица решений и протокол отката
+- Acceptance criteria: Для каждой модели и класса есть вердикт либо явный пробел. Откат возвращает исходный маршрут и сохраняет решения владельца. Техническая проверка и решение человека разделены. Никакого автоматического выпуска.
+- Verification gates: M · Принятый результат, время человека, стоимость, регрессии · контроль, вмешательство, отключение
+- Risks / approval gates: Перенос одного успеха на весь продукт · отдельный допуск до реальных запусков
+- Complexity: L
+- Estimated execution time: После калибровки объёма в 01–02
+- Agents: product-manager / reviewer
+- Skills: requirements-author
+- Output artifacts: PAOS-NF-25 · Матрица решений и протокол отката
+- Next step: Решение владельца по каждой группе задач
+
+#### Completion Report
+
+- status: planned
+- what was done: До выполнения
+- files touched / work locations: —
+- technical value delivered: —
+- product value delivered: —
+- actual implementation date and time: pending_execution_timestamp
+- verification evidence: —
+- residual risks: Перенос одного успеха на весь продукт
+- follow-up: Решение владельца по каждой группе задач

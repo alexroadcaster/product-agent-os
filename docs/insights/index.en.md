@@ -1,5 +1,7 @@
 # Insights Layer
 
+[Neural Flow — 19 posts and discussions with test cases](neural-flow.en.md) · OpenAI Developer Community, Reddit, GitHub and Hacker News.
+
 Source status: `community | experiment`
 
 Insights are the unofficial layer: user tricks, observations, GitHub issues, Reddit patterns, blog posts, and local experiments. They are useful for improving work, but they are not a source of truth.

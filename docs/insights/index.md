@@ -1,5 +1,7 @@
 # Слой insights
 
+[Neural Flow — 19 сообщений и обсуждений с проверочными сценариями](neural-flow.md) · OpenAI Developer Community, Reddit, GitHub и Hacker News.
+
 Source status: `community | experiment`
 
 Insights - это неофициальный слой: пользовательские трюки, наблюдения, GitHub issues, Reddit-паттерны, blog posts и локальные эксперименты. Они полезны для улучшения работы, но не являются источником истины.
