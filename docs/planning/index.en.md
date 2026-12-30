@@ -9,7 +9,7 @@ The Russian catalog lists all 42 relocated files and the new 16-task documentati
 
 ## Current methodology directions
 
-[Neural Flow — 25 tasks across seven stages](neural-flow-integration.en.md) · [Status and dependencies](neural-flow-integration.en.json). Stage 0 passed offline calibration. 03–13 are in progress with local scenario checks. 12 tasks remain planned.
+[Neural Flow — 25 tasks across seven stages](neural-flow-integration.en.md) · [Status and dependencies](neural-flow-integration.en.json). Stage 0 passed offline calibration. 03–16 are in progress with local checks. Planned tasks remaining — 9.
 
 - [A — Product-Agent OS internal quality](methodology-improvement-2026-11-15.en.md). All 17 executable tasks are implemented in the selected scope. Five previous exceptions retain their separate hold. Legacy METH-16 remains a reference. [JSON v2](methodology-improvement-2026-11-15.en.json)
 - [B — methodologies for user projects](user-project-methodologies-2026-11-15.en.md). All 26 tasks across B1–B4 are implemented in the local scope. The owner-approved release `hold` remains in force. [JSON](user-project-methodologies-2026-11-15.json) · [Russian](user-project-methodologies-2026-11-15.md)

@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Research](../ai/neural-flow.en.md) · [Community cases](../insights/neural-flow.en.md) · [Tasks and dependencies](neural-flow-integration.en.json) · [Catalog](index.en.md)
 
-Stage 0 is implemented locally with synthetic inputs. Eleven tasks (03–13) are in progress and 12 are planned. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
+Stage 0 is implemented locally with synthetic inputs. 03–16 are in progress with local checks. Planned tasks remaining — 9. Paid trials, external tools, human studies, publication and changes to PMETH-25 require separate decisions. The product manager owns the queue. JSON owns status and edges, cards below own detail. Numbers are IDs and independent branches can be decided separately. A dependency requires its predecessor’s evaluation result, including a negative one. A missing result keeps dependent conclusions open.
 
 **Cheapest test.** After 01–02, use one synthetic startup-speed versus map-availability decision with a person and an agent. Compare current framing with explicit intent (03). On a fresh copy change the decision and test resumption (09–10). Separately assess the open question (04–05). If all variants recover state and support explanation equally well, defer complexity until a reproducible failure. This pilot checks the setup and direction only.
 
@@ -597,7 +597,7 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 ### Task `PAOS-NF-14`
 
 - Task: Compare search, graph and long context
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Context and tools
@@ -624,20 +624,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Compared six retrieval arms on one corpus.
+- files touched / work locations: apps/local-service/src/project-analysis/context-trial.mts, packages/contracts/sessions/context-trial.ts, tests/web/neural-flow-context.test.mts
+- technical value delivered: Recorded revision, gaps, conflicts, bytes and indexing time.
+- product value delivered: Graph found 2/2 import files versus 1/2 for text and direct lookup. Defer vectors.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Costly irrelevant retrieval
-- follow-up: Hand off findings to PAOS-NF-16, PAOS-NF-20
+- verification evidence: NF14, SQLite FTS, import, stale index, one-byte limit · 30-12-2026 05:03
+- residual risks: One project. Generation quality and vectors remain untested.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-15`
 
 - Task: Route mixed inputs
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Context and tools
@@ -664,20 +664,20 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Assembled whole and typed requests with a shared goal.
+- files touched / work locations: apps/local-service/src/project-analysis/context-trial.mts, packages/contracts/sessions/context-trial.ts, tests/web/neural-flow-context.test.mts
+- technical value delivered: Host supplies annotations and material keys. Embedded code stays data.
+- product value delivered: Only material conflicts produce a question with free text.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Lost shared constraint
-- follow-up: Hand off findings to PAOS-NF-23
+- verification evidence: NF15, reordered parts and two conflicts · 30-12-2026 05:03
+- residual risks: No automatic classification evaluated.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ### Task `PAOS-NF-16`
 
 - Task: Constrain tool access
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Context and tools
@@ -704,15 +704,15 @@ Synthetic resume log · resumeTask uses the same selection plus a cause. Compact
 
 #### Completion Report
 
-- status: planned
-- what was done: Pending execution
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Compared a local reader with a synthetic MCP call.
+- files touched / work locations: apps/local-service/src/project-analysis/context-trial.mts, packages/contracts/sessions/context-trial.ts, tests/web/neural-flow-context.test.mts
+- technical value delivered: Both paths check project, schema, source, size and revocation.
+- product value delivered: Targeted catalog excludes metadata. There is no memory writer.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Leak or privilege expansion
-- follow-up: Hand off findings to PAOS-NF-22, PAOS-NF-25
+- verification evidence: NF16, two catalogs, closed project, mid-read revocation and error · 30-12-2026 05:03
+- residual risks: No network service or model behavior verified.
+- follow-up: Obtain authorized matched trials under protocol M.
 
 ## Stage 4 · Quality and correction
 

@@ -4,7 +4,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 [Исследование](../ai/neural-flow.md) · [Сценарии сообщества](../insights/neural-flow.md) · [Задачи и связи](neural-flow-integration.json) · [Каталог](index.md)
 
-Этап 0 реализован локально на синтетических данных. Одиннадцать задач (03–13) в работе, ещё 12 запланированы. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
+Этап 0 реализован локально на синтетических данных. 03–16 в работе, проверены локальные сценарии. Осталось запланированных задач — 9. Платные испытания, внешние инструменты, участие людей, публикация и изменение PMETH-25 требуют отдельных решений. Владелец очереди — product-manager. Канонический статус и связи находятся в JSON, детали — в карточках ниже. Номер — идентификатор, независимые ветви допускают отдельное решение. Зависимость требует получить результат проверки предшественника, даже если механизм отклонён. При отсутствии данных зависимый вывод остаётся открытым.
 
 **Самая дешёвая проверка.** После 01–02 дать человеку и агенту одну синтетическую задачу о выборе между скоростью старта и доступностью карты. Сравнить обычную постановку и явную цель (03). На новой копии изменить решение и проверить продолжение (09–10). Параллельно проверить смысл открытого вопроса (04–05). Если все варианты одинаково восстанавливают состояние и дают объяснимое решение, отложить усложнение до появления воспроизводимого сбоя. Пилот проверяет стенд и направление, его недостаточно для вывода о пользе.
 
@@ -597,7 +597,7 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 ### Task `PAOS-NF-14`
 
 - Task: Сравнить поиск, граф и длинный контекст
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Контекст и инструменты
@@ -624,20 +624,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Сравнены шесть способов выдачи по одному корпусу.
+- files touched / work locations: apps/local-service/src/project-analysis/context-trial.mts, packages/contracts/sessions/context-trial.ts, tests/web/neural-flow-context.test.mts
+- technical value delivered: Учитываются ревизия, пропуски, конфликт, размер и время индексации.
+- product value delivered: На запросе про импорт граф нашёл 2/2 файла, текст и ссылка по 1/2. Векторы отложены.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Дорогая нерелевантная выдача
-- follow-up: Передать результаты в PAOS-NF-16, PAOS-NF-20
+- verification evidence: NF14, SQLite FTS, импорт, устаревание, лимит 1 байт · 30-12-2026 05:03
+- residual risks: Один проект, без вывода о генерации и без сравнения векторов.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ### Task `PAOS-NF-15`
 
 - Task: Разобрать смешанный запрос
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Контекст и инструменты
@@ -664,20 +664,20 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Собраны целый и типизированный запросы с общей целью.
+- files touched / work locations: apps/local-service/src/project-analysis/context-trial.mts, packages/contracts/sessions/context-trial.ts, tests/web/neural-flow-context.test.mts
+- technical value delivered: Разметка и значимость задаются владельцем. Вложенный код остаётся данными.
+- product value delivered: Вопрос со свободным ответом возникает только по важному конфликту.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Потеря общего ограничения
-- follow-up: Передать результаты в PAOS-NF-23
+- verification evidence: NF15, перестановка трёх частей и два конфликта · 30-12-2026 05:03
+- residual risks: Автоматическое распознавание не оценивалось.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ### Task `PAOS-NF-16`
 
 - Task: Ограничить доступ к инструментам
-- Status: planned
+- Status: in_progress
 - Schema version: task_matrix_plan_v1
 - Timezone: Europe/Moscow
 - Plan trigger: P1 · Контекст и инструменты
@@ -704,15 +704,15 @@ Source status: Proposed / task_matrix_plan_v1 / 2026-12-30 Europe/Moscow.
 
 #### Completion Report
 
-- status: planned
-- what was done: До выполнения
-- files touched / work locations: —
-- technical value delivered: —
-- product value delivered: —
+- status: in_progress
+- what was done: Сопоставлены функция чтения и синтетический вызов MCP.
+- files touched / work locations: apps/local-service/src/project-analysis/context-trial.mts, packages/contracts/sessions/context-trial.ts, tests/web/neural-flow-context.test.mts
+- technical value delivered: Проверка проекта, схемы, источника, лимита и отзыва охватывает оба пути.
+- product value delivered: Узкий каталог скрывает метаданные. Запись в память отсутствует.
 - actual implementation date and time: pending_execution_timestamp
-- verification evidence: —
-- residual risks: Утечка или расширение прав
-- follow-up: Передать результаты в PAOS-NF-22, PAOS-NF-25
+- verification evidence: NF16, два каталога, закрытый проект, отзыв во время чтения, ошибка · 30-12-2026 05:03
+- residual risks: Нет сетевого сервера и подтверждения поведения модели.
+- follow-up: Провести разрешённые парные испытания по протоколу M.
 
 ## Этап 4 · Качество и коррекция
 

@@ -1,5 +1,9 @@
 # TEST.md
 
+## PAOS-NF-14–16 — контекст и чтение
+
+`node --test --test-concurrency=1 tests/web/neural-flow-context.test.mts` — 3/3 после расширения проверки каталога. До расширения вместе с `tests/web/neural-flow-memory.test.mts` — 10/10. `npm.cmd run check:web-m1` — 0. Только локальные входы.
+
 ## PAOS-NF-11–13 — память с источниками
 
 `node --test --test-concurrency=1 tests/web/neural-flow-memory.test.mts tests/web/neural-flow-session.test.mts tests/web/decision-service.test.mts tests/web/decisions.test.mts tests/web/neural-flow-review.test.mts tests/web/app-agent-gateway.test.mts` — 66/66. Первый прогон 64/66, код 1. Два теста читали незавершённые операции. После ожидания completed с явным тайм-аутом обе исходные проверки прошли. `npm.cmd run check:web-m1` — код 0.
